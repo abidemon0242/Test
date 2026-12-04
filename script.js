@@ -12,6 +12,7 @@ if(!reduceMotion){
   }
 }
 
+if(!reduceMotion && matchMedia('(min-width: 901px)').matches){
 // Abstract ocean-current animation: flowing light ribbons and fine suspended particles.
 // No fish illustrations or moving product photographs.
 const currentCanvas=document.createElement('canvas');
@@ -69,7 +70,9 @@ function drawCurrent(time){
   raf=requestAnimationFrame(drawCurrent);
 }
 sizeCurrent();
-if(!reduceMotion)raf=requestAnimationFrame(drawCurrent);
+raf=requestAnimationFrame(drawCurrent);
+
+}
 const currentPageLink=document.querySelector('.navlinks a[aria-current="page"]');
 if(currentPageLink&&matchMedia('(max-width: 900px)').matches)currentPageLink.scrollIntoView({block:'nearest',inline:'center'});
 window.addEventListener('resize',sizeCurrent,{passive:true});
