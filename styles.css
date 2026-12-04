@@ -736,3 +736,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4p
   body.catalogue-page .product-gallery{display:none!important}
   body.catalogue-page .eyebrow{color:#087d78!important}
 }
+
+
+/* Search controls for the buyer product catalogue */
+.catalogue-search{max-width:620px;margin:-12px 0 30px;padding:18px 20px;background:#fff;border:1px solid var(--line)}
+.catalogue-search label{display:block;margin-bottom:8px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.catalogue-search input{width:100%;padding:13px 14px;border:1px solid #bdcbc6;background:#fbfdfc;color:var(--ink);font:inherit;font-size:.9rem;outline-offset:3px}
+.catalogue-search input:focus{border-color:var(--teal)}
+.catalogue-search p{margin:8px 0 0;color:var(--muted);font-size:.72rem}
+.product-card[hidden]{display:none!important}
+@media(max-width:600px){.catalogue-search{margin:0 0 22px;padding:15px}}
+@media print{.catalogue-search{display:none!important}}
