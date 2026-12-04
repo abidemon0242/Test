@@ -1,6 +1,4 @@
-// Navigation compatibility and restrained page motion.
-const toggle=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
-if(toggle&&nav){toggle.addEventListener('click',()=>{nav.classList.toggle('open');toggle.textContent=nav.classList.contains('open')?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));}
+// Mobile navigation is always visible as a horizontal, scrollable link row.
 
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduceMotion){
@@ -22,13 +20,13 @@ currentCanvas.setAttribute('aria-hidden','true');
 document.body.appendChild(currentCanvas);
 const currentCtx=currentCanvas.getContext('2d',{alpha:true});
 let cw=0,ch=0,dpr=1,raf=0,last=0;
-const motes=Array.from({length:54},(_,i)=>({
+const motes=Array.from({length:innerWidth<760?22:54},(_,i)=>({
   x:Math.random(),y:Math.random(),r:.45+Math.random()*1.35,
   speed:.000025+Math.random()*.000075,phase:Math.random()*Math.PI*2,
   drift:.008+Math.random()*.018
 }));
 function sizeCurrent(){
-  dpr=Math.min(devicePixelRatio||1,1.5);cw=innerWidth;ch=innerHeight;
+  dpr=Math.min(devicePixelRatio||1,innerWidth<760?1:1.5);cw=innerWidth;ch=innerHeight;
   currentCanvas.width=Math.round(cw*dpr);currentCanvas.height=Math.round(ch*dpr);
   currentCanvas.style.width=cw+'px';currentCanvas.style.height=ch+'px';
   currentCtx.setTransform(dpr,0,0,dpr,0,0);
@@ -38,7 +36,7 @@ function drawCurrent(time){
   const dt=Math.min(40,time-(last||time));last=time;
   currentCtx.clearRect(0,0,cw,ch);
   // Broad, slow caustic ribbons create a sense of depth and moving water.
-  for(let band=0;band<5;band++){
+  for(let band=0;band<(innerWidth<760?3:5);band++){
     const base=ch*(.23+band*.145);
     currentCtx.beginPath();
     for(let x=-30;x<=cw+30;x+=12){
@@ -72,6 +70,8 @@ function drawCurrent(time){
 }
 sizeCurrent();
 if(!reduceMotion)raf=requestAnimationFrame(drawCurrent);
+const currentPageLink=document.querySelector('.navlinks a[aria-current="page"]');
+if(currentPageLink&&matchMedia('(max-width: 900px)').matches)currentPageLink.scrollIntoView({block:'nearest',inline:'center'});
 window.addEventListener('resize',sizeCurrent,{passive:true});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}
@@ -83,17 +83,35 @@ const geminiMark='<svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="tru
 function startWelcome(){
   if(sessionStorage.getItem('geminiOceanWelcomeSeen'))return;
   sessionStorage.setItem('geminiOceanWelcomeSeen','1');
-  const welcome=document.createElement('section');welcome.className='ocean-welcome';
-  welcome.setAttribute('role','dialog');welcome.setAttribute('aria-label','Welcome to Gemini Sea Food');
-  welcome.innerHTML='<div class="ocean-welcome__light"></div><div class="ocean-welcome__content"><div class="ocean-welcome__mark">'+geminiMark+'</div><div class="ocean-welcome__eyebrow">GEMINI SEA FOOD PLC · BANGLADESH</div><h1>From our waters.<br><em>To your world.</em></h1><p>Seafood excellence since 1982</p><div class="ocean-welcome__rule"><span></span><span></span><span></span></div><button class="ocean-welcome__skip" type="button">Explore the company <b>↗</b></button></div>';
+  const welcome=document.createElement('section');
+  welcome.className='ocean-welcome';
+  welcome.setAttribute('role','dialog');
+  welcome.setAttribute('aria-modal','true');
+  welcome.setAttribute('aria-label','Welcome to the independent Gemini Sea Food website concept');
+  welcome.innerHTML='<div class="ocean-welcome__light"></div><div class="ocean-welcome__content"><div class="ocean-welcome__mark">'+geminiMark+'</div><div class="ocean-welcome__eyebrow">INDEPENDENT WEBSITE CONCEPT · BANGLADESH</div><h1>From our waters.<br><em>To your world.</em></h1><p>Seafood processing · Company profile · Export markets</p><div class="ocean-welcome__rule"><span></span><span></span><span></span></div><button class="ocean-welcome__skip" type="button">Explore the concept <b>↗</b></button></div>';
+  const background=[document.querySelector('.sitehead'),document.querySelector('main'),document.querySelector('.sitefoot')].filter(Boolean);
+  const previousInert=background.map(el=>el.inert);
+  background.forEach(el=>el.inert=true);
   document.body.appendChild(welcome);
+  const action=welcome.querySelector('button');
   let closed=false;
   const close=()=>{
-    if(closed)return;closed=true;welcome.classList.add('is-leaving');
+    if(closed)return;
+    closed=true;
+    welcome.classList.add('is-leaving');
     document.querySelector('.sitehead')?.classList.add('ocean-arrived');
-    window.setTimeout(()=>welcome.remove(),950);
+    window.setTimeout(()=>{
+      welcome.remove();
+      background.forEach((el,i)=>el.inert=previousInert[i]);
+      document.querySelector('#main-content')?.focus();
+    },reduceMotion?0:950);
   };
-  welcome.querySelector('button').addEventListener('click',close);
+  welcome.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();close();}
+    if(event.key==='Tab'){event.preventDefault();action.focus();}
+  });
+  action.addEventListener('click',close);
+  action.focus();
   window.setTimeout(close,reduceMotion?1200:4800);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startWelcome,{once:true});else startWelcome();
