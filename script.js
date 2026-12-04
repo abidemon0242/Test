@@ -83,40 +83,4 @@ if(!reduceMotion && matchMedia('(min-width: 901px)').matches){
   });
 }
 
-const geminiMark='<svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M31 8c-8 5-12 13-10 21 2 7 7 10 11 15 4-5 9-8 11-15 2-8-2-16-10-21Z"/><path d="M22 18c-8-2-13 1-15 7 6 2 11 1 15-3M42 18c8-2 13 1 15 7-6 2-11 1-15-3"/><path d="M21 29c-8 0-13 4-15 10 7 1 12-1 16-6M43 29c8 0 13 4 15 10-7 1-12-1-16-6"/><path d="M24 39c-7 2-10 7-10 13 7-1 11-4 13-9M40 39c7 2 10 7 10 13-7-1-11-4-13-9"/><path d="M32 14v37M27 52h10"/></g></svg>';
-
-function startWelcome(){
-  if(sessionStorage.getItem('geminiOceanWelcomeSeen'))return;
-  sessionStorage.setItem('geminiOceanWelcomeSeen','1');
-  const welcome=document.createElement('section');
-  welcome.className='ocean-welcome';
-  welcome.setAttribute('role','dialog');
-  welcome.setAttribute('aria-modal','true');
-  welcome.setAttribute('aria-label','Welcome to the independent Gemini Sea Food website concept');
-  welcome.innerHTML='<div class="ocean-welcome__light"></div><div class="ocean-welcome__content"><div class="ocean-welcome__mark">'+geminiMark+'</div><div class="ocean-welcome__eyebrow">INDEPENDENT WEBSITE CONCEPT · BANGLADESH</div><h1>From our waters.<br><em>To your world.</em></h1><p>Seafood processing · Company profile · Export markets</p><div class="ocean-welcome__rule"><span></span><span></span><span></span></div><button class="ocean-welcome__skip" type="button">Explore the concept <b>↗</b></button></div>';
-  const background=[document.querySelector('.sitehead'),document.querySelector('main'),document.querySelector('.sitefoot')].filter(Boolean);
-  const previousInert=background.map(el=>el.inert);
-  background.forEach(el=>el.inert=true);
-  document.body.appendChild(welcome);
-  const action=welcome.querySelector('button');
-  let closed=false;
-  const close=()=>{
-    if(closed)return;
-    closed=true;
-    welcome.classList.add('is-leaving');
-    document.querySelector('.sitehead')?.classList.add('ocean-arrived');
-    window.setTimeout(()=>{
-      welcome.remove();
-      background.forEach((el,i)=>el.inert=previousInert[i]);
-      document.querySelector('#main-content')?.focus();
-    },reduceMotion?0:950);
-  };
-  welcome.addEventListener('keydown',event=>{
-    if(event.key==='Escape'){event.preventDefault();close();}
-    if(event.key==='Tab'){event.preventDefault();action.focus();}
-  });
-  action.addEventListener('click',close);
-  action.focus();
-  window.setTimeout(close,reduceMotion?1200:4800);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startWelcome,{once:true});else startWelcome();
+// No blocking welcome overlay: visitors can reach products and buyer information immediately.
