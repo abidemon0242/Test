@@ -73,7 +73,7 @@ h1{font-size:clamp(3.8rem,7.4vw,7rem);line-height:.99}
 h2{font-size:clamp(2.45rem,4.5vw,4.25rem);line-height:1.02}
 h3{font-size:1.55rem}
 .eyebrow{font-size:.64rem;letter-spacing:.24em}
-.hero{min-height:min(760px,calc(100svh - 88px));position:relative;background-image:linear-gradient(90deg,rgba(3,19,29,.94) 0%,rgba(3,23,34,.76) 44%,rgba(3,23,34,.18) 100%),linear-gradient(0deg,rgba(3,20,30,.55),transparent 48%),url('https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=2200&q=90');background-position:center;background-size:cover}
+.hero{min-height:min(760px,calc(100svh - 88px));position:relative;background-image:linear-gradient(90deg,rgba(3,19,29,.94) 0%,rgba(3,23,34,.76) 44%,rgba(3,23,34,.18) 100%),linear-gradient(0deg,rgba(3,20,30,.55),transparent 48%),url('https://www.geminiseafood.com/bannerimages/thumbl_980x340_004.png');background-position:center;background-size:cover}
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 0 64%,rgba(167,226,216,.08) 64.1%,transparent 64.4%)}
 .hero .copy{position:relative;z-index:2;max-width:790px;padding:clamp(90px,12vw,150px) 0}
 .hero h1{max-width:760px;text-shadow:0 4px 28px #00131d66}
