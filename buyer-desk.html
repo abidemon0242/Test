@@ -78,7 +78,9 @@
     <div class="buyer-fields">
      <label>Product category<select name="product" required><option value="">Select a category</option><option>Black Tiger Shrimp</option><option>Freshwater Prawn</option><option>Harina Shrimp</option><option>Cat Tiger Shrimp</option><option>Chaka Shrimp</option><option>Fish products</option><option>Other / discuss with sales</option></select></label>
      <label>Preferred size / grade<input name="size" placeholder="e.g. 16/20 or discuss"></label>
-     <label>Product form / packing<input name="packing" placeholder="e.g. IQF, block, retail pack"></label>
+     <label>Product form / packing<input name="packing" placeholder="e.g. HOSO, HLSO, PDTO, retail pack"></label>
+     <label>Preferred freezing style<input name="freezing" placeholder="e.g. IQF, block, semi-IQF, cooked"></label>
+     <label>Glazing / net weight<input name="glazing" placeholder="e.g. glazing %, net weight or discuss"></label>
      <label>Estimated order volume<input name="volume" placeholder="e.g. 1 × 20 ft container"></label>
      <label class="buyer-field--wide">Destination port / delivery notes<textarea name="destination" rows="3" placeholder="Port, delivery window or other requirements"></textarea></label>
     </div>
@@ -139,6 +141,8 @@
    'Product: ' + (data.get('product') || ''),
    'Preferred size / grade: ' + (data.get('size') || 'Not specified'),
    'Product form / packing: ' + (data.get('packing') || 'Not specified'),
+   'Preferred freezing style: ' + (data.get('freezing') || 'Not specified'),
+   'Glazing / net weight: ' + (data.get('glazing') || 'Not specified'),
    'Estimated order volume: ' + (data.get('volume') || 'Not specified'),
    'Destination port / notes: ' + (data.get('destination') || 'Not specified'),
    '',
