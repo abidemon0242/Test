@@ -15,3 +15,34 @@ body.motion-ready .hero .herofoot{animation:gsFadeUp .8s .62s ease-out both}
 .motion-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .motion-reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.motion-reveal{opacity:1;transform:none}}
+
+
+/* Gemini Sea Food ocean welcome + swimming fish transition */
+.ocean-welcome{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#12647a 0%,#082f43 46%,#041722 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.ocean-welcome.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.ocean-welcome__content{position:relative;z-index:3;text-align:center;padding:28px;width:min(92%,620px);animation:oceanWelcomeIn .9s ease both}
+.ocean-welcome__mark{width:76px;height:76px;margin:0 auto 20px;border:1px solid #9ce5e1;border-radius:50%;display:grid;place-items:center;color:#9ce5e1;font:2.2rem Georgia,serif;box-shadow:0 0 35px #4bc9d655}
+.ocean-welcome__eyebrow{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:#a6e6df}
+.ocean-welcome h1{font-size:clamp(2.5rem,8vw,5.3rem);margin:14px 0 10px}
+.ocean-welcome p{color:#d1e8e8;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem}
+.ocean-welcome__skip{margin-top:25px;border:1px solid #bce8e766;border-radius:30px;background:#ffffff0c;color:#e9ffff;padding:10px 19px;font:inherit;font-size:.72rem;cursor:pointer}
+.ocean-welcome__water{position:absolute;left:-10%;right:-10%;bottom:-4px;height:35%;background:linear-gradient(180deg,#38c5d655,#0b829fdd 38%,#07516c);border-radius:48% 52% 0 0/16% 20% 0 0;animation:oceanTide 3s ease-in-out infinite alternate}
+.ocean-welcome__water:before,.ocean-welcome__water:after{content:"";position:absolute;left:-5%;width:110%;height:50px;border-top:2px solid #b9f6ef88;border-radius:50%;top:-12px;transform:rotate(-2deg)}
+.ocean-welcome__water:after{top:8px;opacity:.45;transform:rotate(2deg)}
+.ocean-fish{position:absolute;width:72px;height:34px;fill:#b9f4ed;filter:drop-shadow(0 3px 7px #001b2a66);animation:fishCruise 13s linear infinite}
+.ocean-fish--one{top:31%;left:-100px;animation-duration:12s}
+.ocean-fish--two{top:54%;left:-120px;width:52px;opacity:.7;animation-duration:16s;animation-delay:-5s}
+.ocean-fish--three{top:69%;left:-130px;width:90px;opacity:.55;animation-duration:19s;animation-delay:-9s}
+.ocean-school{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.ocean-school .ocean-fish{fill:#159caa;opacity:.18}
+.ocean-school .ocean-fish--one{top:23%;animation-duration:24s}
+.ocean-school .ocean-fish--two{top:62%;animation-duration:31s}
+.ocean-school .ocean-fish--three{top:82%;animation-duration:28s}
+.sitehead.ocean-arrived{position:sticky}
+.sitehead.ocean-arrived:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,transparent,#57d9d2,#a9f4eb,#159caa,transparent);background-size:200% 100%;animation:menuWaterFlow 2.4s ease-out both;pointer-events:none}
+.sitehead.ocean-arrived:after{content:"";position:absolute;top:100%;left:8%;width:84%;height:12px;background:radial-gradient(ellipse at 8% 0, #4cc7c988 0 3px,transparent 4px),radial-gradient(ellipse at 39% 0,#4cc7c977 0 2px,transparent 3px),radial-gradient(ellipse at 72% 0,#4cc7c988 0 3px,transparent 4px);opacity:.7;pointer-events:none}
+@keyframes oceanWelcomeIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes oceanTide{from{transform:translateY(8px)}to{transform:translateY(-13px)}}
+@keyframes fishCruise{0%{transform:translateX(-120px) scaleX(1)}48%{transform:translateX(55vw) scaleX(1)}50%{transform:translateX(58vw) scaleX(-1)}100%{transform:translateX(115vw) scaleX(-1)}}
+@keyframes menuWaterFlow{0%{background-position:100% 0;opacity:0;transform:scaleX(.15)}45%{opacity:1}100%{background-position:0 0;opacity:.8;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.ocean-welcome__content,.ocean-welcome__water,.ocean-fish,.sitehead.ocean-arrived:before{animation:none!important}.ocean-school{display:none}}
