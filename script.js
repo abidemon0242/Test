@@ -75,11 +75,13 @@ raf=requestAnimationFrame(drawCurrent);
 }
 const currentPageLink=document.querySelector('.navlinks a[aria-current="page"]');
 if(currentPageLink&&matchMedia('(max-width: 900px)').matches)currentPageLink.scrollIntoView({block:'nearest',inline:'center'});
-window.addEventListener('resize',sizeCurrent,{passive:true});
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}
-  else if(!reduceMotion&&!raf){last=0;raf=requestAnimationFrame(drawCurrent);}
-});
+if(!reduceMotion && matchMedia('(min-width: 901px)').matches){
+  window.addEventListener('resize',sizeCurrent,{passive:true});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}
+    else if(!raf){last=0;raf=requestAnimationFrame(drawCurrent);}
+  });
+}
 
 const geminiMark='<svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M31 8c-8 5-12 13-10 21 2 7 7 10 11 15 4-5 9-8 11-15 2-8-2-16-10-21Z"/><path d="M22 18c-8-2-13 1-15 7 6 2 11 1 15-3M42 18c8-2 13 1 15 7-6 2-11 1-15-3"/><path d="M21 29c-8 0-13 4-15 10 7 1 12-1 16-6M43 29c8 0 13 4 15 10-7 1-12-1-16-6"/><path d="M24 39c-7 2-10 7-10 13 7-1 11-4 13-9M40 39c7 2 10 7 10 13-7-1-11-4-13-9"/><path d="M32 14v37M27 52h10"/></g></svg>';
 
