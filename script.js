@@ -1,0 +1,1 @@
+const toggle=document.querySelector('.menu'),nav=document.querySelector('.navlinks');if(toggle&&nav){toggle.addEventListener('click',()=>{nav.classList.toggle('open');toggle.textContent=nav.classList.contains('open')?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')))};
