@@ -413,3 +413,92 @@ h3{font-size:1.55rem}
 @media(prefers-reduced-motion:reduce){
   .hero:before,.hero:after{animation:none!important}
 }
+
+
+/* Final responsive and interaction polish */
+:root{scroll-padding-top:112px}
+html{scrollbar-gutter:stable}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4px;border-radius:3px}
+.sitehead{box-shadow:0 8px 28px rgba(1,18,27,.12)}
+.navlinks a{min-height:42px;display:inline-flex;align-items:center}
+.navcta,.btn,.ocean-welcome__skip{min-height:46px}
+.hero{background-position:center 48%}
+.hero:before{will-change:background-position,transform}
+.hero:after{will-change:background-position}
+.imagepanel{position:relative;overflow:hidden;background-color:#d8e7e2;box-shadow:0 18px 45px rgba(5,35,43,.08)}
+.imagepanel:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(5,34,44,.02),rgba(5,34,44,.18));pointer-events:none}
+.tile,.card,.cert,.contactcard{border-radius:5px;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.tile:hover,.card:hover,.cert:hover,.contactcard:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(5,35,43,.10);border-color:rgba(14,142,134,.35)}
+.card{border-radius:5px;box-shadow:0 8px 22px rgba(5,35,43,.035)}
+.card img{background:#e8efec;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.card:hover img{transform:scale(1.035);filter:saturate(1.08)}
+.card{isolation:isolate}
+.cardbody{position:relative;background:#fff}
+.cardbody h3{font-size:1.55rem}
+.cardbody a{display:inline-flex;align-items:center;gap:7px;padding:8px 0;min-height:40px}
+.feature{transition:padding .22s ease,border-color .22s ease}
+.feature:hover{padding-left:10px;border-color:var(--teal)}
+.banner{border-radius:4px;position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;right:-90px;top:-160px;width:360px;height:360px;border:1px solid rgba(167,226,216,.15);border-radius:50%;box-shadow:0 0 0 28px rgba(167,226,216,.025),0 0 0 58px rgba(167,226,216,.02);pointer-events:none}
+.banner>*{position:relative;z-index:1}
+.notice{border-radius:0 4px 4px 0;line-height:1.7}
+.sitefoot a{transition:color .2s ease}
+.sitefoot a:hover{color:var(--mint)}
+@media(min-width:1100px){
+ .hero{min-height:min(760px,calc(100vh - 88px))}
+ .hero .copy{padding:112px 0}
+ .section{padding:104px 0}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+ .card img{height:245px}
+}
+@media(max-width:900px){
+ .navlinks,.navlinks.open{gap:clamp(16px,3vw,24px);scroll-snap-type:x proximity;padding:4px 2px 12px}
+ .navlinks a{scroll-snap-align:start}
+ .navlinks:after{content:"";position:sticky;right:0;flex:0 0 18px;height:34px;background:linear-gradient(90deg,transparent,var(--navy));pointer-events:none}
+}
+@media(max-width:620px){
+ :root{scroll-padding-top:130px}
+ .sitehead{backdrop-filter:blur(12px)}
+ .nav{gap:6px}
+ .brand{min-height:44px}
+ .navlinks,.navlinks.open{gap:19px;margin:0 -1px}
+ .navlinks a{font-size:.73rem;min-height:40px}
+ .hero{min-height:640px;background-position:60% center}
+ .hero .copy{padding:76px 0 68px}
+ .hero p{max-width:34rem;line-height:1.75}
+ .actions{gap:10px}
+ .actions .btn{flex:1 1 180px;padding:13px 15px}
+ .strip .wrap>div{min-width:0}
+ .strip b{font-size:.78rem}
+ .strip span{font-size:.67rem}
+ .section{padding:66px 0}
+ .imagepanel,.section:first-child:not(.hero) .imagepanel{min-height:280px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card img{height:155px}
+ .cardbody{padding:16px 14px}
+ .cardbody h3{font-size:1.22rem}
+ .cardbody p{font-size:.75rem;line-height:1.55}
+ .cardbody a{font-size:.68rem;line-height:1.35}
+ .tile{padding:21px}
+ .cert{padding:17px}
+ .contactcard{padding:22px}
+ .banner{padding:28px 22px}
+ .ocean-current-canvas{opacity:.38}
+}
+@media(max-width:390px){
+ .cards{grid-template-columns:1fr}
+ .card img{height:205px}
+ .brand{font-size:.72rem}
+ .navlinks,.navlinks.open{gap:16px}
+ .hero h1{font-size:3.05rem}
+}
+@media(hover:none){
+ .tile:hover,.card:hover,.cert:hover,.contactcard:hover{transform:none;box-shadow:none}
+ .card:hover img{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .tile,.card,.cert,.contactcard,.card img,.feature,.sitefoot a{transition:none!important}
+ .hero:before,.hero:after{animation:none!important}
+}
