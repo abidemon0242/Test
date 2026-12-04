@@ -255,3 +255,18 @@ h3{font-size:1.55rem}
  .ocean-welcome__light,.ocean-fish-photo,.sitehead.ocean-arrived:after{animation:none!important}
  .ocean-school{display:none}
 }
+
+
+/* Natural swimming motion: animated canvas sprites, not rigid image translation */
+.ocean-motion-canvas{
+  position:fixed;inset:0;z-index:4;display:block;pointer-events:none;
+  opacity:.78;mix-blend-mode:multiply;
+}
+.ocean-welcome{
+  z-index:1000;
+  background:
+    radial-gradient(ellipse at 50% 84%,rgba(11,86,107,.91) 0%,rgba(6,47,67,.93) 42%,rgba(3,23,34,.94) 100%);
+}
+.ocean-welcome__content{z-index:5}
+.sitehead{z-index:20}
+@media(prefers-reduced-motion:reduce){.ocean-motion-canvas{display:none}}
