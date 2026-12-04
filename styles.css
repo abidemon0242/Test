@@ -599,3 +599,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4p
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+.product-spec{padding:10px 11px;margin:12px 0 4px!important;background:#edf4f1;border-left:2px solid var(--teal);color:#35555b!important;font-size:.7rem!important;line-height:1.5!important}
+.product-spec b{display:block;color:#147d76;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+@media(max-width:620px){.product-spec{padding:8px 9px;font-size:.66rem!important}}
