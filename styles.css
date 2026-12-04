@@ -362,3 +362,54 @@ h3{font-size:1.55rem}
   .ocean-welcome__light{animation:none!important}
   .ocean-welcome__content{animation:none!important}
 }
+
+
+/* Clearly visible, restrained motion across the photographic hero */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#062b3a;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-35% -55%;
+  pointer-events:none;
+  opacity:.72;
+  background:
+    linear-gradient(108deg,transparent 34%,rgba(106,222,222,.02) 43%,rgba(123,237,231,.23) 49%,rgba(169,245,232,.10) 52%,transparent 61%),
+    repeating-radial-gradient(ellipse at 48% 112%,transparent 0 52px,rgba(128,224,220,.12) 54px 56px,transparent 59px 94px);
+  background-size:220% 100%,100% 100%;
+  background-position:130% 0,0 0;
+  mix-blend-mode:screen;
+  animation:heroOceanFlow 13s ease-in-out infinite alternate;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  opacity:.35;
+  background:linear-gradient(115deg,transparent 20%,rgba(127,228,224,.10) 48%,transparent 68%);
+  background-size:240% 100%;
+  animation:heroSurfaceGlint 9s linear infinite;
+}
+.hero .copy{position:relative;z-index:2}
+@keyframes heroOceanFlow{
+  0%{background-position:130% 0,0 0;transform:translate3d(-2%,1%,0) rotate(-2deg)}
+  100%{background-position:-35% 0,0 0;transform:translate3d(2%,-1%,0) rotate(2deg)}
+}
+@keyframes heroSurfaceGlint{
+  0%{background-position:140% 0}
+  100%{background-position:-140% 0}
+}
+.ocean-welcome__light{
+  animation:lightSweep 7s ease-in-out infinite alternate;
+  opacity:.9;
+}
+@media(prefers-reduced-motion:reduce){
+  .hero:before,.hero:after{animation:none!important}
+}
