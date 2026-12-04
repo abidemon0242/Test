@@ -689,3 +689,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4p
 .market-report p{font-size:.82rem;color:#bdcdd0}
 .market-report b{font-size:.68rem;color:var(--mint);letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:760px){.journey-map{grid-template-columns:1fr;gap:8px}.journey-map>i{transform:rotate(90deg);justify-self:center}.journey-map article p{min-height:0}.market-report-grid{grid-template-columns:1fr}}
+
+/* Text-only brand lockup until Gemini supplies an approved logo asset. */
+.sitehead .brand,.sitefoot .brand{gap:0;min-width:0}
+.sitehead .brand>span,.sitefoot .brand>span{display:block}
+.sitehead .brand small,.sitefoot .brand small{margin-top:5px}
