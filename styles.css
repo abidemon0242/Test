@@ -710,3 +710,29 @@ a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4p
 .product-ask{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:10px;font-size:.76rem;color:var(--teal);font-weight:900}
 @media(max-width:900px){.product-card .product-cover{height:190px}.product-gallery img{height:68px}}
 @media(max-width:600px){.product-catalogue{grid-template-columns:1fr}.product-card .product-cover{height:225px}.product-gallery img{height:88px}}
+
+
+/* Buyer-ready printable product catalogue */
+@media print{
+  @page{size:A4;margin:12mm}
+  body.catalogue-page{background:#fff!important;color:#142e38!important;font-size:10pt}
+  body.catalogue-page .sitehead,
+  body.catalogue-page .sitefoot,
+  body.catalogue-page .product-ask,
+  body.catalogue-page .catalogue-actions,
+  body.catalogue-page .skip-link{display:none!important}
+  body.catalogue-page .section{padding:0!important;background:#fff!important;color:#142e38!important}
+  body.catalogue-page .wrap{width:100%!important;max-width:none!important}
+  body.catalogue-page .intro{margin:0 0 12mm!important;max-width:none!important}
+  body.catalogue-page .intro h1{font-size:28pt!important;color:#102b35!important}
+  body.catalogue-page .intro p{font-size:9pt!important;color:#42575e!important}
+  body.catalogue-page .product-catalogue{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7mm!important}
+  body.catalogue-page .product-card{break-inside:avoid;page-break-inside:avoid;border:1px solid #cbd6d2!important;background:#fff!important}
+  body.catalogue-page .product-cover{height:32mm!important;object-fit:contain!important;background:#f4f7f5}
+  body.catalogue-page .cardbody{padding:4mm!important}
+  body.catalogue-page .cardbody h3{font-size:14pt!important;color:#102b35!important}
+  body.catalogue-page .cardbody p,
+  body.catalogue-page .product-detail span{color:#344b52!important;font-size:8pt!important}
+  body.catalogue-page .product-gallery{display:none!important}
+  body.catalogue-page .eyebrow{color:#087d78!important}
+}
