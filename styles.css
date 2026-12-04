@@ -603,3 +603,73 @@ a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4p
 .product-spec{padding:10px 11px;margin:12px 0 4px!important;background:#edf4f1;border-left:2px solid var(--teal);color:#35555b!important;font-size:.7rem!important;line-height:1.5!important}
 .product-spec b{display:block;color:#147d76;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
 @media(max-width:620px){.product-spec{padding:8px 9px;font-size:.66rem!important}}
+
+/* Buyer Desk: B2B export enquiry experience concept */
+.buyer-page{background:#f4f7f5}
+.buyer-hero{position:relative;overflow:hidden;background:#071c29;color:#fff;min-height:600px}
+.buyer-hero__inner{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;padding:92px 0 110px;position:relative;z-index:1}
+.buyer-kicker{color:#9dd8ce;font-size:.68rem;font-weight:800;letter-spacing:.2em;margin:30px 0 12px}
+.buyer-hero h1{font-size:clamp(3.3rem,6.2vw,5.9rem);line-height:.99;letter-spacing:-.065em;margin:0 0 25px}
+.buyer-hero h1 em,.buyer-benefits h2 em,.buyer-rfq-intro h2 em,.buyer-roadmap h2 em{font-family:Georgia,serif;font-weight:400;color:#9dd8ce}
+.buyer-hero__copy>p:not(.buyer-kicker){max-width:550px;color:#c0d1d0;font-size:1.02rem;line-height:1.8;margin-bottom:30px}
+.buyer-hero__visual{height:360px;position:relative;display:grid;place-items:center}
+.buyer-orbit{position:absolute;border:1px solid #6fb8ae45;border-radius:50%;width:340px;height:340px}
+.buyer-orbit--two{width:255px;height:255px;border-style:dashed;transform:rotate(32deg)}
+.buyer-visual-card{width:min(320px,90%);height:215px;padding:26px;background:linear-gradient(145deg,#164a55,#0b2936);border:1px solid #80c9bd70;box-shadow:0 25px 80px #0007;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-5deg);position:relative;z-index:1}
+.buyer-visual-card span,.buyer-visual-card small{font-size:.62rem;letter-spacing:.18em;color:#b7d9d2;font-weight:800}
+.buyer-visual-card strong{font-size:7rem;line-height:.8;color:#d9eee8;font-family:Georgia,serif;font-weight:400}
+.buyer-float{position:absolute;z-index:2;padding:12px 15px;background:#e7f4ef;color:#0b3842;font-size:.58rem;letter-spacing:.1em;font-weight:900;box-shadow:0 12px 32px #0004}
+.buyer-float--top{top:34px;right:0}.buyer-float--bottom{bottom:34px;left:0;background:#159c91;color:white}
+.buyer-hero__foot{position:absolute;bottom:0;left:0;right:0;border-top:1px solid #ffffff24;padding:18px max(22px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;color:#9eb9b8;font-size:.58rem;letter-spacing:.16em;font-weight:800}
+.buyer-benefits{padding-top:95px;padding-bottom:95px}
+.buyer-benefits .intro{max-width:740px}
+.buyer-benefits h2,.buyer-rfq-intro h2,.buyer-roadmap h2{font-size:clamp(2.5rem,4.6vw,4.3rem);line-height:1.05;letter-spacing:-.05em;margin:15px 0 18px}
+.buyer-benefits h2 em,.buyer-roadmap h2 em{color:#168b83}
+.buyer-benefits .intro>p{max-width:720px;color:#63787b;line-height:1.8}
+.buyer-benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d7e2de;margin-top:42px;border:1px solid #d7e2de}
+.buyer-benefit-grid article{background:#fff;padding:30px;min-height:220px}
+.buyer-benefit-grid article>span{font-size:.62rem;letter-spacing:.16em;color:#168b83;font-weight:900}
+.buyer-benefit-grid h3{font-size:1.15rem;line-height:1.25;margin:28px 0 10px}
+.buyer-benefit-grid p{font-size:.86rem;color:#687d83;line-height:1.75;margin:0}
+.buyer-rfq-section{background:#e8efeb;padding-top:100px;padding-bottom:100px}
+.buyer-rfq-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:70px;align-items:start}
+.buyer-rfq-intro{position:sticky;top:125px}
+.buyer-rfq-intro h2 em{color:#168b83}
+.buyer-rfq-intro>p{color:#60767a;line-height:1.8}
+.buyer-note{border-left:3px solid #159c91;background:#dce9e3;padding:17px 19px;margin:32px 0}
+.buyer-note strong,.buyer-note span{display:block}.buyer-note strong{font-size:.78rem;margin-bottom:6px}.buyer-note span{font-size:.76rem;line-height:1.65;color:#536b70}
+.buyer-mini-list{display:grid;gap:11px;color:#31565b;font-size:.78rem;font-weight:700}
+.buyer-form{background:#fff;padding:36px 38px;box-shadow:0 18px 55px #123b3512;border:1px solid #dce5e1}
+.buyer-form__head{display:flex;justify-content:space-between;color:#168b83;font-size:.62rem;letter-spacing:.16em;font-weight:900;padding-bottom:18px;border-bottom:1px solid #dce5e1}
+.buyer-form__section{padding:25px 0;border-bottom:1px solid #e5ece8}
+.buyer-form__section h3{font-size:.94rem;margin:0 0 20px}
+.buyer-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.buyer-fields label{display:grid;gap:7px;font-size:.7rem;font-weight:800;color:#52696d}
+.buyer-fields input,.buyer-fields select,.buyer-fields textarea{width:100%;border:1px solid #d4e0db;background:#fbfdfc;padding:12px 13px;color:#17343b;font:inherit;font-size:.82rem;border-radius:0;min-height:46px}
+.buyer-fields textarea{resize:vertical}
+.buyer-fields input:focus,.buyer-fields select:focus,.buyer-fields textarea:focus{outline:2px solid #159c91;outline-offset:1px}
+.buyer-field--wide{grid-column:1/-1}
+.buyer-form__hint{font-size:.78rem;color:#687d83;margin:-8px 0 16px}
+.buyer-doc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.buyer-doc-grid label{display:flex;align-items:center;gap:8px;padding:11px;background:#f1f6f3;border:1px solid #e0e9e4;font-size:.75rem;font-weight:800;color:#29464b}
+.buyer-doc-grid input{accent-color:#159c91;width:16px;height:16px}
+.buyer-disclaimer{font-size:.69rem;line-height:1.7;color:#718184;margin:15px 0 0}
+.buyer-form__actions{display:flex;align-items:center;gap:20px;padding-top:25px}
+.buyer-reset{border:0;background:transparent;color:#587074;font:inherit;font-size:.76rem;font-weight:800;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.buyer-form__status{font-size:.7rem;color:#718184;margin:15px 0 0;min-height:1.5em}
+.buyer-roadmap{padding-top:95px;padding-bottom:100px}
+.buyer-roadmap .intro{max-width:740px}
+.buyer-roadmap h2 em{color:#168b83}
+.buyer-roadmap .intro>p{color:#687d83;line-height:1.8}
+.buyer-roadmap-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:38px}
+.buyer-roadmap-grid article{display:grid;grid-template-columns:42px 1fr auto;gap:15px;align-items:start;padding:24px;border:1px solid #dce5e1;background:#fff}
+.buyer-roadmap-grid article>span{font-size:.7rem;color:#159c91;font-weight:900}
+.buyer-roadmap-grid h3{margin:0 0 7px;font-size:.98rem}
+.buyer-roadmap-grid p{margin:0;color:#687d83;font-size:.78rem;line-height:1.65}
+.buyer-roadmap-grid b{font-size:.55rem;letter-spacing:.1em;color:#168b83;border:1px solid #9dcac0;padding:5px 7px}
+.buyer-close{background:#0d3441;color:#fff;padding:75px 0}
+.buyer-close__inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.buyer-close h2{font-size:clamp(2.5rem,4.6vw,4rem);line-height:1;letter-spacing:-.05em;margin:15px 0}
+.buyer-close p{color:#c1d2d0;max-width:520px}
+@media(max-width:900px){.buyer-hero__inner{grid-template-columns:1fr 1fr;gap:20px}.buyer-rfq-layout{grid-template-columns:1fr;gap:35px}.buyer-rfq-intro{position:static}.buyer-doc-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:620px){.buyer-hero__inner{grid-template-columns:1fr;padding:70px 0 105px;gap:15px}.buyer-hero h1{font-size:clamp(3rem,13vw,4.5rem)}.buyer-hero__visual{height:260px}.buyer-orbit{width:250px;height:250px}.buyer-orbit--two{width:190px;height:190px}.buyer-visual-card{height:175px;width:260px}.buyer-visual-card strong{font-size:5.5rem}.buyer-float--top{right:2px;top:15px}.buyer-float--bottom{left:0;bottom:12px}.buyer-hero__foot{font-size:.48rem;letter-spacing:.08em;padding:13px 18px;gap:15px}.buyer-benefits,.buyer-rfq-section,.buyer-roadmap{padding-top:68px;padding-bottom:70px}.buyer-benefit-grid{grid-template-columns:1fr}.buyer-benefit-grid article{min-height:0;padding:24px}.buyer-rfq-layout{gap:25px}.buyer-form{padding:23px 18px}.buyer-fields{grid-template-columns:1fr}.buyer-field--wide{grid-column:auto}.buyer-doc-grid{grid-template-columns:repeat(2,1fr)}.buyer-form__actions{align-items:flex-start;flex-direction:column;gap:15px}.buyer-roadmap-grid{grid-template-columns:1fr}.buyer-roadmap-grid article{grid-template-columns:30px 1fr}.buyer-roadmap-grid b{grid-column:2;justify-self:start}.buyer-close__inner{align-items:flex-start;flex-direction:column}.buyer-close{padding:60px 0}}
