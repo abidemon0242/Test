@@ -502,3 +502,75 @@ a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4p
  .tile,.card,.cert,.contactcard,.card img,.feature,.sitefoot a{transition:none!important}
  .hero:before,.hero:after{animation:none!important}
 }
+
+
+/* Quality policy page — editorial, process-led layout */
+.quality-hero{min-height:690px;position:relative;display:flex;align-items:center;overflow:hidden;background:#071c29;color:#fff}
+.quality-hero__image{position:absolute;inset:0;background-image:url('https://www.geminiseafood.com/prod/black_tiger/BT3.jpg');background-size:cover;background-position:center 44%;filter:saturate(.72);transform:scale(1.025)}
+.quality-hero__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,20,30,.94) 0%,rgba(4,20,30,.78) 48%,rgba(4,20,30,.2) 100%),linear-gradient(0deg,rgba(4,20,30,.55),transparent 50%)}
+.quality-hero__content{position:relative;z-index:2;padding:110px 0 130px}
+.quality-hero .eyebrow,.quality-kicker{color:#9bd9cf;letter-spacing:.2em;font-size:.72rem;font-weight:700}
+.quality-kicker{margin:35px 0 12px;color:#d0e4de}
+.quality-hero h1{font-size:clamp(3.5rem,8vw,7.2rem);line-height:.98;letter-spacing:-.055em;max-width:900px;margin:0 0 26px}
+.quality-hero h1 em,.quality-intro h2 em,.quality-flow h2 em,.quality-standards h2 em{font-family:Georgia,serif;font-weight:400;color:#9bd9cf}
+.quality-lead{font-size:1.12rem;line-height:1.8;max-width:570px;color:rgba(255,255,255,.82);margin-bottom:32px}
+.quality-hero__foot{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 48px));display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.3);padding-top:14px;color:rgba(255,255,255,.7);font-size:.66rem;letter-spacing:.16em}
+.quality-intro{padding-top:100px;padding-bottom:105px;background:#f3f5f1}
+.quality-intro__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:10%;align-items:start}
+.quality-intro h2,.quality-flow h2,.quality-standards h2{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.04;letter-spacing:-.045em;margin:22px 0}
+.quality-statement{font:italic 1.8rem Georgia,serif;color:#137e78;margin:0 0 18px}
+.quality-source{font-size:.78rem;color:#667a7b;line-height:1.7;margin-top:22px}
+.quality-source a,.text-link{color:#0b7773;text-decoration:underline;text-underline-offset:4px}
+.quality-pillars{padding-top:100px;padding-bottom:110px;background:#071c29;color:#fff}
+.quality-pillars .intro{max-width:650px;margin-bottom:46px}
+.quality-pillars .intro h2{font-size:clamp(2.7rem,5vw,4.5rem);letter-spacing:-.04em}
+.quality-pillars .intro p{color:#b8c8c9;line-height:1.7}
+.quality-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.2);border-left:1px solid rgba(255,255,255,.12)}
+.quality-step{min-height:290px;padding:28px 28px 32px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);position:relative;transition:background .25s ease}
+.quality-step:hover{background:rgba(142,220,207,.07)}
+.quality-step__num{font-size:.68rem;letter-spacing:.15em;color:#83c9be}
+.quality-step__icon{font-size:2.2rem;color:#83c9be;margin:28px 0 18px}
+.quality-step h3{font-size:1.25rem;margin:0 0 12px}
+.quality-step p{font-size:.9rem;line-height:1.75;color:#b8c8c9;margin:0}
+.quality-flow{padding-top:105px;padding-bottom:100px;background:#e9efeb}
+.quality-flow__head{display:grid;grid-template-columns:1fr .8fr;gap:12%;align-items:end;margin-bottom:55px}
+.quality-flowline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr auto 1fr;gap:13px;align-items:center;padding:30px 0;border-top:1px solid #b9c9c2;border-bottom:1px solid #b9c9c2}
+.quality-flowline>div{display:flex;flex-direction:column;gap:9px;min-width:0}
+.quality-flowline span{font-size:.68rem;color:#16817a;letter-spacing:.16em}
+.quality-flowline b{font-size:.94rem;color:#102c34}
+.quality-flowline small{font-size:.68rem;color:#647675;line-height:1.4}
+.quality-flowline i{font-style:normal;color:#17847c;font-size:1.2rem}
+.quality-standards{padding:100px 0;background:#f8f9f6}
+.quality-standards__grid{display:grid;grid-template-columns:1fr 1fr;gap:12%;align-items:center}
+.quality-standard-list{border-top:1px solid #d2ddd7}
+.quality-standard-list>div{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid #d2ddd7;align-items:center}
+.quality-standard-list b{font-size:.9rem;color:#12333a}
+.quality-standard-list span{font-size:.76rem;color:#687a78;text-align:right;max-width:220px}
+.quality-note{background:#dce9e3;padding:45px 0}
+.quality-note p{max-width:900px;color:#29454a;line-height:1.8;margin:16px 0}
+.quality-note a{font-size:.82rem;color:#087a73;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .quality-hero{min-height:620px}
+ .quality-intro__grid,.quality-standards__grid{grid-template-columns:1fr;gap:25px}
+ .quality-flow__head{grid-template-columns:1fr;gap:10px}
+ .quality-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quality-flowline{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 16px}
+ .quality-flowline>i{display:none}
+}
+@media(max-width:620px){
+ .quality-hero{min-height:610px}
+ .quality-hero__image{background-position:58% center}
+ .quality-hero__shade{background:linear-gradient(90deg,rgba(4,20,30,.9),rgba(4,20,30,.42)),linear-gradient(0deg,rgba(4,20,30,.6),transparent)}
+ .quality-hero__content{padding:85px 0 115px}
+ .quality-hero h1{font-size:clamp(3.1rem,14vw,5rem)}
+ .quality-lead{font-size:.98rem}
+ .quality-hero__foot{width:calc(100% - 36px);font-size:.56rem;letter-spacing:.1em}
+ .quality-intro,.quality-pillars,.quality-flow,.quality-standards{padding-top:68px;padding-bottom:70px}
+ .quality-steps{grid-template-columns:1fr}
+ .quality-step{min-height:0;padding:25px 22px}
+ .quality-step__icon{margin:16px 0 10px}
+ .quality-flowline{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+ .quality-standard-list>div{display:block}
+ .quality-standard-list span{display:block;text-align:left;margin-top:7px;max-width:none}
+ .quality-note{padding:35px 0}
+}
