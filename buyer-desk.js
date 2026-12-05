@@ -29,6 +29,7 @@
       "Name: " + valueOr(data, "name", ""),
       "Company: " + valueOr(data, "company"),
       "Business email: " + valueOr(data, "email", ""),
+      "Phone / WhatsApp: " + valueOr(data, "phone"),
       "Destination country: " + valueOr(data, "country", ""),
       "",
       "PRODUCT REQUIREMENTS",
@@ -38,6 +39,10 @@
       "Preferred freezing style: " + valueOr(data, "freezing"),
       "Glazing / net weight: " + valueOr(data, "glazing"),
       "Estimated order volume: " + valueOr(data, "volume"),
+      "Carton / retail pack configuration: " + valueOr(data, "carton"),
+      "Branding / label requirements: " + valueOr(data, "label"),
+      "Preferred trade term: " + valueOr(data, "incoterm"),
+      "Preferred shipment window: " + valueOr(data, "shipment"),
       "Destination port / delivery notes: " + valueOr(data, "destination"),
       "",
       "DOCUMENTS REQUESTED",
@@ -51,7 +56,7 @@
   }
 
   function makeSubject(data) {
-    return "Seafood export enquiry — " + (valueOr(data, "company", "") || valueOr(data, "name", "Buyer"));
+    return "Seafood export enquiry — " + (valueOr(data, "company", "") !== "Not specified" ? valueOr(data, "company", "") : valueOr(data, "name", "Buyer"));
   }
 
   form.addEventListener("submit", event => {
