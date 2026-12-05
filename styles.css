@@ -749,7 +749,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4p
 @media print{.catalogue-search{display:none!important}}
 
 
-/* Buyer Desk: local enquiry review/export tools and an explicitly non-live admin UI preview. */
+/* Buyer Desk: local enquiry review and export tools. */
 .buyer-rfq-output{margin-top:24px;padding:22px;background:#f3f8f5;border:1px solid #cbded5}
 .buyer-rfq-output[hidden]{display:none!important}
 .buyer-rfq-output__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:15px}
@@ -758,3 +758,52 @@ a:focus-visible,button:focus-visible{outline:3px solid #69d8d0;outline-offset:4p
 .buyer-rfq-output pre{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#fff;border:1px solid #dce7e1;color:#29444a;font: .78rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
 .buyer-rfq-output__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .buyer-output-note{margin:12px 0 0;color:#657a7c;font-size:.7rem;line-height:1.6}
+
+/* Product packing detail and logistics buyer journey */
+.product-packing-panel{margin-top:42px;padding:34px;background:#e9f0ec;border:1px solid #d2ded8;display:grid;gap:22px}
+.product-packing-panel h2{margin:9px 0;font-size:clamp(1.8rem,3vw,2.8rem);color:#102f38}
+.product-packing-panel p{max-width:760px;color:#526a6b;line-height:1.75}
+.product-packing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.product-packing-grid article{padding:18px;background:#fff;border:1px solid #d8e3dc;display:grid;gap:8px}
+.product-packing-grid b{color:#143740;font-size:.82rem}
+.product-packing-grid span{color:#637779;font-size:.74rem;line-height:1.6}
+.quality-register{background:#edf2ee;padding:90px 0}
+.quality-register-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#d3dfd8;border:1px solid #d3dfd8;margin-top:30px}
+.quality-register-grid>div{background:#fff;padding:20px;display:grid;gap:7px}
+.quality-register-grid b{font-size:.85rem;color:#12343c}
+.quality-register-grid span{font-size:.73rem;line-height:1.6;color:#687b79}
+.logistics-section{background:#f5f7f3;padding:90px 0}
+.logistics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:32px 0}
+.logistics-grid article{padding:24px;background:#fff;border:1px solid #dbe4de}
+.logistics-grid article span{display:block;color:#168b83;font-size:.68rem;font-weight:900;margin-bottom:22px}
+.logistics-grid article b{font-size:1rem;color:#14343d}
+.logistics-grid article p{font-size:.78rem;line-height:1.65;color:#687b79}
+@media(max-width:900px){.product-packing-grid,.logistics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quality-register-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.product-packing-panel{padding:22px}.product-packing-grid,.logistics-grid,.quality-register-grid{grid-template-columns:1fr}.quality-register{padding:65px 0}.logistics-section{padding:65px 0}}
+
+/* Printable company brochure */
+.brochure-hero{background:#0a2633;color:#fff;padding:90px 0}
+.brochure-hero h1{font-size:clamp(3rem,7vw,6rem);line-height:.98;letter-spacing:-.06em;margin:18px 0}
+.brochure-hero h1 em{font-family:Georgia,serif;color:#9dd8ce;font-weight:400}
+.brochure-hero p{max-width:680px;color:#c4d5d2;line-height:1.8}
+.brochure-section{padding:65px 0;border-bottom:1px solid #dbe4de}
+.brochure-section h2{font-size:2rem;color:#12343c;margin:0 0 16px}
+.brochure-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.brochure-facts article{padding:20px;background:#edf3ef;border:1px solid #d8e3dc}
+.brochure-facts b{display:block;color:#14343d;margin-bottom:7px}
+.brochure-facts span{font-size:.8rem;line-height:1.6;color:#627777}
+.brochure-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.brochure-disclaimer{padding:24px;background:#e8efeb;color:#50696b;font-size:.75rem;line-height:1.7}
+@media print{
+ @page{size:A4;margin:16mm}
+ body.brochure-page{background:#fff!important;color:#17343b!important;font-size:10pt}
+ body.brochure-page .sitehead,body.brochure-page .sitefoot,body.brochure-page .brochure-actions,body.brochure-page .skip-link{display:none!important}
+ body.brochure-page .brochure-hero{background:#fff!important;color:#12343c!important;padding:0 0 12mm}
+ body.brochure-page .brochure-hero h1{font-size:34pt;color:#12343c}
+ body.brochure-page .brochure-hero h1 em{color:#147d76}
+ body.brochure-page .brochure-hero p{color:#425b5d}
+ body.brochure-page .brochure-section{padding:9mm 0;break-inside:avoid}
+ body.brochure-page .brochure-facts article{break-inside:avoid}
+ body.brochure-page .brochure-disclaimer{break-inside:avoid}
+}
+@media(max-width:620px){.brochure-facts{grid-template-columns:1fr}}
