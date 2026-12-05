@@ -100,64 +100,62 @@
     </div>
     <p class="buyer-disclaimer">These names appear in Gemini's FY 2023–24 annual report. This demo does not verify current certificate validity, scope or availability. Buyers should request current copies directly from the company.</p>
    </div>
-   <div class="buyer-form__actions"><button class="btn primary" type="submit">Prepare enquiry email <span aria-hidden="true">↗</span></button><button class="buyer-reset" type="reset">Clear form</button></div>
-   <p class="buyer-form__status" id="buyer-form-status" role="status" aria-live="polite">Your details stay in this browser until you prepare the email.</p>
+   <div class="buyer-form__actions"><button class="btn primary" type="submit">Generate enquiry summary <span aria-hidden="true">↗</span></button><button class="buyer-reset" type="reset">Clear form</button></div>
+   <p class="buyer-form__status" id="buyer-form-status" role="status" aria-live="polite">Your details stay in this browser. Nothing is uploaded or stored.</p>
+   <section class="buyer-rfq-output" id="buyer-rfq-output" hidden aria-labelledby="buyer-rfq-output-title">
+    <div class="buyer-rfq-output__head"><div><span class="eyebrow">YOUR ENQUIRY IS READY</span><h3 id="buyer-rfq-output-title">Review before sending</h3></div><span class="buyer-output-tag">LOCAL PREVIEW</span></div>
+    <pre id="buyer-rfq-preview"></pre>
+    <div class="buyer-rfq-output__actions">
+     <button class="btn dark" type="button" id="buyer-copy-enquiry">Copy enquiry</button>
+     <button class="btn ghost" type="button" id="buyer-download-enquiry">Download .txt</button>
+     <button class="btn primary" type="button" id="buyer-email-enquiry">Open email draft ↗</button>
+    </div>
+    <p class="buyer-output-note">Review the details. The email is not sent automatically; your email app opens only when you choose “Open email draft”.</p>
+   </section>
   </form>
+ </div>
+</section>
+<section class="section buyer-admin-preview" aria-labelledby="admin-preview-title">
+ <div class="wrap">
+  <div class="buyer-admin-intro">
+   <div><span class="eyebrow">FOR THE COMMERCIAL TEAM</span><h2 id="admin-preview-title">A clearer view of<br><em>every buyer enquiry.</em></h2><p>A preview of how an authorised sales workspace could organise enquiries, follow-ups and buyer activity once connected to company systems.</p></div>
+   <span class="buyer-output-tag">DASHBOARD UI CONCEPT · NOT LIVE</span>
+  </div>
+  <div class="buyer-admin-shell">
+   <div class="buyer-admin-top"><div><b>SALES OPERATIONS</b><span>Gemini Sea Food · Interface concept</span></div><span class="buyer-admin-status">SYSTEM CONNECTION REQUIRED</span></div>
+   <div class="buyer-admin-metrics">
+    <article><span>ENQUIRIES RECEIVED</span><strong>—</strong><small>Connect an approved enquiry inbox / CRM</small></article>
+    <article><span>FOLLOW-UPS DUE</span><strong>—</strong><small>Requires assigned sales records</small></article>
+    <article><span>RESPONSE TIME</span><strong>—</strong><small>Requires timestamped enquiry data</small></article>
+    <article><span>ORDERS IN PROGRESS</span><strong>—</strong><small>Requires order-system integration</small></article>
+   </div>
+   <div class="buyer-admin-lower">
+    <div class="buyer-admin-panel"><div class="buyer-admin-panel__head"><b>ENQUIRY PIPELINE</b><span>WORKFLOW PREVIEW</span></div>
+     <div class="buyer-admin-row"><span><i></i>New enquiry</span><small>Awaiting CRM connection</small></div>
+     <div class="buyer-admin-row"><span><i></i>Specification review</span><small>Workflow to be configured</small></div>
+     <div class="buyer-admin-row"><span><i></i>Quotation / follow-up</span><small>Workflow to be configured</small></div>
+     <div class="buyer-admin-row"><span><i></i>Closed / archived</span><small>Workflow to be configured</small></div>
+    </div>
+    <div class="buyer-admin-panel buyer-admin-panel--side"><div class="buyer-admin-panel__head"><b>FILTERS & REPORTS</b><span>PLANNED</span></div><p>Destination country</p><p>Product category</p><p>Enquiry date & status</p><p>Assigned sales owner</p><small>Actual reporting requires authorised business data and user permissions.</small></div>
+   </div>
+  </div>
+  <p class="buyer-admin-disclaimer">This is a static interface preview. It contains no customer data, does not track visitors, and is not an active admin login or analytics system. No sample performance figures are fabricated.</p>
  </div>
 </section>
 <section class="section buyer-roadmap">
  <div class="wrap">
   <div class="intro"><span class="eyebrow">OPTIONAL PHASE TWO</span><h2>Beyond the website.<br><em>A buyer service platform.</em></h2><p>These are proposed production features—not included or active in this static demonstration. They could be scoped after Gemini approves the project.</p></div>
   <div class="buyer-roadmap-grid">
-   <article><span>01</span><div><h3>Buyer account & enquiry history</h3><p>Registered buyers could review previous enquiries and follow-up status.</p></div><b>PROPOSED</b></article>
-   <article><span>02</span><div><h3>Private document room</h3><p>Authorised buyers could access current, approved certificates and technical documents.</p></div><b>PROPOSED</b></article>
-   <article><span>03</span><div><h3>Sales team dashboard</h3><p>Staff could receive, assign and update enquiries instead of relying on scattered messages.</p></div><b>PROPOSED</b></article>
-   <article><span>04</span><div><h3>Shipment & order updates</h3><p>Approved customers could view order milestones if connected to Gemini's operational systems.</p></div><b>PROPOSED</b></article>
+   <article><span>01</span><div><h3>Buyer account & enquiry history</h3><p>Secure buyer profiles, enquiry history and follow-up status require authenticated accounts and approved data storage.</p></div><b>PROPOSED</b></article>
+   <article><span>02</span><div><h3>Private document room</h3><p>Access-controlled downloads for current, company-approved certificates and technical documents.</p></div><b>PROPOSED</b></article>
+   <article><span>03</span><div><h3>Sales team dashboard</h3><p>The interface preview above shows the proposed workspace. Live assignment, reporting and updates require a company-approved CRM connection.</p></div><b>PROPOSED</b></article>
+   <article><span>04</span><div><h3>Shipment & order updates</h3><p>Customer-specific milestones require integration with Gemini's approved order or logistics systems.</p></div><b>PROPOSED</b></article>
   </div>
  </div>
 </section>
 <section class="buyer-close"><div class="wrap buyer-close__inner"><div><span class="eyebrow">A BETTER FIRST IMPRESSION</span><h2>Make it easier<br>to choose Gemini.</h2><p>A website should help buyers take the next business step—not just read about the company.</p></div><a class="btn primary" href="contact.html">View contact details ↗</a></div></section>
 </main>
 <footer class="sitefoot"><div class="wrap"><div class="footrow"><div><a class="brand" href="index.html"><span>GEMINI SEA FOOD<small>INDEPENDENT CONCEPT</small></span></a><p>Independent website redesign concept by Abid's Web Studio. Not the official Gemini Sea Food website and not affiliated with or endorsed by the company.</p></div><div class="footlinks"><a href="company.html">Company</a><a href="products.html">Products</a><a href="facilities.html">Facilities</a><a href="quality.html">Quality</a><a href="markets.html">Markets</a><a href="contact.html">Contact</a><a href="buyer-desk.html">Buyer Desk ↗</a></div></div><div class="copyright"><span>© 2026 · Abid's Web Studio</span><span>Company information summarised from public sources. Verify current details directly with Gemini Sea Food.</span></div></div></footer>
-<script>
-(() => {
- const form = document.getElementById('buyer-rfq-form');
- const status = document.getElementById('buyer-form-status');
- if (!form) return;
- form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const docs = data.getAll('documents');
-  const lines = [
-   'BUYER EXPORT ENQUIRY — WEBSITE CONCEPT',
-   '',
-   'BUYER DETAILS',
-   'Name: ' + (data.get('name') || ''),
-   'Company: ' + (data.get('company') || ''),
-   'Business email: ' + (data.get('email') || ''),
-   'Destination country: ' + (data.get('country') || ''),
-   '',
-   'PRODUCT REQUIREMENTS',
-   'Product: ' + (data.get('product') || ''),
-   'Preferred size / grade: ' + (data.get('size') || 'Not specified'),
-   'Product form / packing: ' + (data.get('packing') || 'Not specified'),
-   'Preferred freezing style: ' + (data.get('freezing') || 'Not specified'),
-   'Glazing / net weight: ' + (data.get('glazing') || 'Not specified'),
-   'Estimated order volume: ' + (data.get('volume') || 'Not specified'),
-   'Destination port / notes: ' + (data.get('destination') || 'Not specified'),
-   '',
-   'DOCUMENTS REQUESTED',
-   docs.length ? docs.join(', ') : 'Please advise which current documents are available.',
-   '',
-   'Please confirm current specifications, availability, documentation and next steps.'
-  ];
-  const subject = 'Seafood export enquiry — ' + (data.get('company') || data.get('name'));
-  const href = 'mailto:gemini@gemcongroup.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-  status.textContent = 'Opening your email app with the enquiry prepared. Review it before sending.';
-  window.location.href = href;
- });
-})();
-</script>
+<script src="buyer-desk.js" defer></script>
 </body>
 </html>
