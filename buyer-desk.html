@@ -71,6 +71,7 @@
      <label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label>
      <label>Company<input name="company" autocomplete="organization" placeholder="Company name"></label>
      <label>Business email<input name="email" type="email" autocomplete="email" required placeholder="name@company.com"></label>
+     <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="Include country code"></label>
      <label>Destination country<input name="country" required placeholder="e.g. Japan"></label>
     </div>
    </div>
@@ -82,11 +83,15 @@
      <label>Preferred freezing style<input name="freezing" placeholder="e.g. IQF, block, semi-IQF, cooked"></label>
      <label>Glazing / net weight<input name="glazing" placeholder="e.g. glazing %, net weight or discuss"></label>
      <label>Estimated order volume<input name="volume" placeholder="e.g. 1 × 20 ft container"></label>
+     <label>Carton / retail pack configuration<input name="carton" placeholder="e.g. inner pack, carton weight, master carton"></label>
+     <label>Branding / label requirements<input name="label" placeholder="Buyer brand, private label or Gemini brand"></label>
+     <label>Preferred trade term<input name="incoterm" placeholder="e.g. FOB / CFR / CIF — subject to agreement"></label>
+     <label>Preferred shipment window<input name="shipment" placeholder="Target month or date range"></label>
      <label class="buyer-field--wide">Destination port / delivery notes<textarea name="destination" rows="3" placeholder="Port, delivery window or other requirements"></textarea></label>
     </div>
    </div>
    <div class="buyer-form__section"><h3>03 / Documents to request</h3>
-    <p class="buyer-form__hint">Select the documents you would like Gemini to confirm and share, where available.</p>
+    <p class="buyer-form__hint">Select the documents you would like Gemini to confirm and share, where available. You can also request technical specifications and current packing details in the notes above.</p>
     <div class="buyer-doc-grid">
      <label><input type="checkbox" name="documents" value="BAP"> BAP</label>
      <label><input type="checkbox" name="documents" value="BRC"> BRC</label>
@@ -121,6 +126,7 @@
   <div class="buyer-roadmap-grid">
    <article><span>01</span><div><h3>Buyer account & enquiry history</h3><p>Secure buyer profiles, enquiry history and follow-up status require authenticated accounts and approved data storage.</p></div><b>PROPOSED</b></article>
    <article><span>02</span><div><h3>Private document room</h3><p>Access-controlled downloads for current, company-approved certificates and technical documents.</p></div><b>PROPOSED</b></article>
+   <article><span>03</span><div><h3>Product specification sheets</h3><p>Company-approved product, packing, label and technical sheets for each export item.</p></div><b>PROPOSED</b></article>
    
    <article><span>04</span><div><h3>Shipment & order updates</h3><p>Customer-specific milestones require integration with Gemini's approved order or logistics systems.</p></div><b>PROPOSED</b></article>
   </div>
