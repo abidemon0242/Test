@@ -114,4 +114,4 @@ function startWelcome(){
   action.focus();
   window.setTimeout(close,reduceMotion?1200:1050);
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startWelcome,{once:true});else startWelcome();
+// Opening welcome screen disabled: load the homepage immediately.
