@@ -112,6 +112,6 @@ function startWelcome(){
   });
   action.addEventListener('click',close);
   action.focus();
-  window.setTimeout(close,reduceMotion?1200:4800);
+  window.setTimeout(close,reduceMotion?1200:1050);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startWelcome,{once:true});else startWelcome();
