@@ -115,3 +115,75 @@ function startWelcome(){
   window.setTimeout(close,reduceMotion?1200:1050);
 }
 // Opening welcome screen disabled: load the homepage immediately.
+
+
+// Independent concept assistant — local scripted demo, not a live company chatbot.
+(function(){
+  if(document.getElementById('concept-chat')) return;
+  const root=document.createElement('div');
+  root.id='concept-chat';
+  root.innerHTML=`
+    <button class="concept-chat-launch" type="button" aria-label="Open concept assistant" aria-expanded="false">
+      <span class="concept-chat-launch__dot" aria-hidden="true"></span><span>Ask the demo</span>
+    </button>
+    <section class="concept-chat-panel" aria-label="Concept assistant" aria-hidden="true">
+      <header class="concept-chat-head">
+        <div><span class="concept-chat-status">INDEPENDENT WEBSITE CONCEPT</span><strong>Concept Assistant</strong><small>Guided demo · Not an official company service</small></div>
+        <button class="concept-chat-close" type="button" aria-label="Close assistant">×</button>
+      </header>
+      <div class="concept-chat-log" role="log" aria-live="polite">
+        <div class="concept-chat-message concept-chat-message--bot">Hello. I can explain this website concept. Please note that this is an independent redesign demonstration, still under development—not Gemini Sea Food's official website or live enquiry service.</div>
+      </div>
+      <div class="concept-chat-suggestions">
+        <button type="button">Is this website live?</button>
+        <button type="button">Can I place an order?</button>
+        <button type="button">Are you the official company?</button>
+      </div>
+      <form class="concept-chat-form">
+        <label class="concept-chat-sr" for="concept-chat-input">Ask a question</label>
+        <input id="concept-chat-input" type="text" maxlength="240" placeholder="Ask about this demo…" autocomplete="off">
+        <button type="submit" aria-label="Send message">Send</button>
+      </form>
+      <p class="concept-chat-foot">Demo assistant · Messages are not stored or sent anywhere.</p>
+    </section>`;
+  document.body.appendChild(root);
+  const launcher=root.querySelector('.concept-chat-launch');
+  const panel=root.querySelector('.concept-chat-panel');
+  const close=root.querySelector('.concept-chat-close');
+  const form=root.querySelector('.concept-chat-form');
+  const input=root.querySelector('#concept-chat-input');
+  const log=root.querySelector('.concept-chat-log');
+  const reply='Thanks for your question. This is an independent website redesign concept and it is still under development. The pages and interactive features are for demonstration only; this is not Gemini Sea Food’s official website and it is not connected to the company’s live systems. You cannot place an order or submit a live enquiry through this demo, and messages here are not stored. For official information, please use the company contact details on the Contact page.';
+  function setOpen(open){
+    panel.classList.toggle('is-open',open);
+    panel.setAttribute('aria-hidden',String(!open));
+    launcher.setAttribute('aria-expanded',String(open));
+    if(open) input.focus(); else launcher.focus();
+  }
+  function addMessage(text,kind){
+    const item=document.createElement('div');
+    item.className='concept-chat-message concept-chat-message--'+kind;
+    item.textContent=text;
+    log.appendChild(item);
+    log.scrollTop=log.scrollHeight;
+  }
+  function answer(question){
+    addMessage(question,'user');
+    window.setTimeout(()=>addMessage(reply,'bot'),180);
+  }
+  launcher.addEventListener('click',()=>setOpen(!panel.classList.contains('is-open')));
+  close.addEventListener('click',()=>setOpen(false));
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const question=input.value.trim();
+    if(!question)return;
+    answer(question);
+    input.value='';
+  });
+  root.querySelectorAll('.concept-chat-suggestions button').forEach(button=>{
+    button.addEventListener('click',()=>answer(button.textContent));
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&panel.classList.contains('is-open'))setOpen(false);
+  });
+})();
