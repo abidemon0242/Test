@@ -124,7 +124,7 @@ function startWelcome(){
   root.id='concept-chat';
   root.innerHTML=`
     <button class="concept-chat-launch" type="button" aria-label="Open concept assistant" aria-expanded="false">
-      <span class="concept-chat-launch__dot" aria-hidden="true"></span><span>Ask the demo</span>
+      <span class="concept-chat-launch__dot" aria-hidden="true"></span><span>Ask me</span>
     </button>
     <section class="concept-chat-panel" aria-label="Concept assistant" aria-hidden="true">
       <header class="concept-chat-head">
