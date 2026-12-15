@@ -22,6 +22,7 @@ jobs:
           flutter create --platforms=android --org com.abidemon0242 --project-name moviebox_personal /tmp/moviebox-build
           cp -R moviebox/app/lib/. /tmp/moviebox-build/lib/
           cp moviebox/app/pubspec.yaml /tmp/moviebox-build/pubspec.yaml
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/' /tmp/moviebox-build/android/app/build.gradle.kts
           sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET"/>' /tmp/moviebox-build/android/app/src/main/AndroidManifest.xml
       - name: Install dependencies
         working-directory: /tmp/moviebox-build
