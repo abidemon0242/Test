@@ -20,7 +20,7 @@ jobs:
       - name: Generate clean Android project
         run: |
           flutter create --platforms=android --org com.abidemon0242 --project-name moviebox_personal /tmp/moviebox-build
-          cp -R moviebox/app/lib /tmp/moviebox-build/lib
+          cp -R moviebox/app/lib/. /tmp/moviebox-build/lib/
           cp moviebox/app/pubspec.yaml /tmp/moviebox-build/pubspec.yaml
           sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET"/>' /tmp/moviebox-build/android/app/src/main/AndroidManifest.xml
       - name: Install dependencies
