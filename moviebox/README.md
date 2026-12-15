@@ -1,46 +1,26 @@
-# MovieBox-style app — Rewards module
+# MovieBox Personal — app and rewards workspace
 
-This folder is a separate app workspace. Existing website files in the repository root are intentionally untouched.
+The Flutter MVP is in app/. It browses Internet Archive records, filters to items declaring public-domain or Creative Commons licensing, supports playback, and saves compatible MP4 files in app-private storage. This is an independent app, not a MovieBox client and not a way to alter MovieBox tokens, subscriptions, or paid access.
 
-## Reward design
+## Rewards
+- Daily check-in: 500 app points.
+- 7-day streak bonus: 1,000 points.
+- 1-day app Premium: 300 points.
+- 7-day app Premium: 1,000 points.
+- 30-day app Premium: 4,000 points.
 
-- Daily check-in: **500 points** (internal app points, not MovieBox tokens).
-- Streak bonus: **1,000 extra points** when a user completes a 7-day streak.
-- Reward catalogue:
-  - 1-day app Premium: 300 points
-  - 7-day app Premium: 1,000 points
-  - 30-day app Premium: 4,000 points
-- One check-in per authenticated account per UTC calendar day.
-- Every balance change is recorded in an immutable ledger.
-- Redemption is deducted server-side and cannot create MovieBox membership or MovieBox tokens.
+These points and Premium passes exist only in this app. They do not grant MovieBox membership.
 
-## Backend
+## Rewards backend setup
+1. Create a Cloudflare D1 database and apply rewards/migrations/0001_rewards.sql.
+2. Set the D1 binding in rewards/worker/wrangler.toml and replace its placeholder database ID.
+3. Set FIREBASE_PROJECT_ID in the Worker environment to the Firebase project used by the app.
+4. Deploy the Worker. It verifies Firebase Authentication ID tokens using Google's published RS256 signing keys.
+5. Enable Email/Password sign-in in Firebase Authentication.
+6. Set GitHub Actions repository variables FIREBASE_PROJECT_ID, FIREBASE_API_KEY, FIREBASE_APP_ID, FIREBASE_MESSAGING_SENDER_ID, and REWARDS_API_URL. Do not commit credentials.
 
-Cloudflare Worker + D1. The API verifies Firebase Authentication ID tokens (RS256) against Google's published signing keys. Set FIREBASE_PROJECT_ID to the same Firebase project used by the Android app. User IDs are read only from the verified token; never accept a user ID supplied in a request body.
+## Android build
+The GitHub Actions workflow builds a debug APK. It creates a clean Android wrapper in the runner, copies the Flutter source, and uploads the APK as a workflow artifact. Firebase variables are optional for browsing and playback; sign-in and rewards need the Firebase and Worker configuration.
 
-### Setup
-
-1. Create a Cloudflare D1 database.
-2. Apply `rewards/migrations/0001_rewards.sql`.
-3. Configure `DB` in the Worker and set the `JWT_SECRET` secret in Cloudflare.
-4. Replace the placeholder D1 database ID in `rewards/worker/wrangler.toml`.
-5. Deploy the Worker.
-6. Integrate your app's real authentication provider so it issues JWTs with a stable `sub` claim.
-
-No API keys or secrets belong in this repository.
-
-### API endpoints
-
-- `GET /api/rewards/me` — points balance, streak and catalogue.
-- `POST /api/rewards/check-in` — claim the daily 500 points and eligible 7-day streak bonus.
-- `POST /api/rewards/redeem` — redeem an app Premium pass using points.
-
-## Flutter UI
-
-The starter UI and HTTP client are in `rewards/flutter/lib/`. Add the `http` package to the eventual Flutter app, create a `RewardsApi` using the deployed Worker URL and your existing secure access-token provider, then open `RewardsScreen(api: api)`.
-
-## Not finished yet
-
-The code is an MVP and still requires a real D1 database, Worker deployment, Firebase project configuration, Android build verification, and end-to-end testing before production use. Missions, referrals, and any viewing-based tasks should be added only when the server can verify completion independently; never award points merely because a client says a task was completed.
-
-**Scope:** Points and Premium passes work only inside this app. They do not generate MovieBox redeem tokens or grant MovieBox membership.
+## Important limitations
+This is an MVP, not a production-verified release. The catalogue's licence metadata is only an initial filter; check item-level licence terms before use. It currently supports basic search, MP4 playback and app-private downloads, not a full commercial streaming catalogue, subtitle system, TV UI, or adaptive multi-quality playback. Complete a successful CI build and end-to-end tests before installing it.
