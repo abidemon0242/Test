@@ -116,6 +116,11 @@ class _RewardsScreenState extends State<RewardsScreen> {
                   const SizedBox(height: 10),
                   const Text('A 1,000-point bonus is added at every 7-day streak.', style: TextStyle(color: Colors.white70)),
                   const SizedBox(height: 26),
+                  if (data?['premiumActive'] == true) ...[
+                    Text('APP PREMIUM ACTIVE', style: TextStyle(color: Color(0xFFB8A5FF), fontWeight: FontWeight.bold)),
+                    Text('Expires: ${data?['premiumExpiresAt'] ?? 'unknown'}', style: const TextStyle(color: Colors.white70)),
+                    const SizedBox(height: 18),
+                  ],
                   const Text('REDEEM REWARDS', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
                   const SizedBox(height: 12),
                   ...catalogue.entries.map((entry) {
