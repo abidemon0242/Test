@@ -2,9 +2,9 @@ const DAILY_POINTS = 500;
 const STREAK_BONUS = 1000;
 
 const CATALOG = {
-  premium_1d: { title: "Premium — 1 day", cost: 2500, days: 1 },
-  premium_7d: { title: "Premium — 7 days", cost: 12000, days: 7 },
-  premium_30d: { title: "Premium — 30 days", cost: 40000, days: 30 },
+  premium_1d: { title: "Premium — 1 day", cost: 300, days: 1 },
+  premium_7d: { title: "Premium — 7 days", cost: 1000, days: 7 },
+  premium_30d: { title: "Premium — 30 days", cost: 4000, days: 30 },
 };
 
 function json(data, status = 200) {
