@@ -7,9 +7,9 @@ This folder is a separate app workspace. Existing website files in the repositor
 - Daily check-in: **500 points** (internal app points, not MovieBox tokens).
 - Streak bonus: **1,000 extra points** when a user completes a 7-day streak.
 - Reward catalogue:
-  - 1-day app Premium: 2,500 points
-  - 7-day app Premium: 12,000 points
-  - 30-day app Premium: 40,000 points
+  - 1-day app Premium: 300 points
+  - 7-day app Premium: 1,000 points
+  - 30-day app Premium: 4,000 points
 - One check-in per authenticated account per UTC calendar day.
 - Every balance change is recorded in an immutable ledger.
 - Redemption is deducted server-side and cannot create MovieBox membership or MovieBox tokens.
