@@ -6,10 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
+import 'rewards_api.dart';
+import 'rewards_screen.dart';
 
 const projectId = String.fromEnvironment('FIREBASE_PROJECT_ID');
 const apiKey = String.fromEnvironment('FIREBASE_API_KEY');
 const appId = String.fromEnvironment('FIREBASE_APP_ID');
+const rewardsUrl = String.fromEnvironment('REWARDS_API_URL');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,6 +58,17 @@ class MovieBoxApp extends StatelessWidget {
     home:const HomePage());
 }
 
+void _openRewards(BuildContext context) {
+  if (rewardsUrl.isEmpty || Firebase.apps.isEmpty || FirebaseAuth.instance.currentUser == null) {
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sign in and configure the rewards API first.')));
+    return;
+  }
+  Navigator.push(context, MaterialPageRoute(builder: (_) => RewardsScreen(api: RewardsApi(
+    baseUrl: rewardsUrl,
+    accessToken: () => FirebaseAuth.instance.currentUser?.getIdToken(),
+  ))));
+}
+
 class HomePage extends StatefulWidget { const HomePage({super.key}); @override State<HomePage> createState()=>_HomePageState(); }
 class _HomePageState extends State<HomePage> {
   final search=TextEditingController(); List<Film> films=[]; bool loading=true; String? error; int tab=0;
@@ -62,7 +76,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _load() async {setState(()=>loading=true); try {final x=await Catalog.search(search.text); if(mounted)setState(()=>films=x);} catch(e){if(mounted)setState(()=>error=e.toString());} finally{if(mounted)setState(()=>loading=false);}}
   Future<List<File>> _saved() async {final d=await getApplicationDocumentsDirectory(); final dir=Directory('${d.path}/downloads'); if(!await dir.exists())return []; return dir.list().where((e)=>e is File && e.path.endsWith('.mp4')).cast<File>().toList();}
   @override Widget build(BuildContext context)=>Scaffold(
-    appBar:AppBar(title:const Text('MOVIEBOX',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),actions:[IconButton(onPressed:()=>showModalBottomSheet(context:context,isScrollControlled:true,builder:(_)=>const AccountSheet()),icon:const Icon(Icons.account_circle_outlined))]),
+    appBar:AppBar(title:const Text('MOVIEBOX',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),actions:[IconButton(onPressed:()=>showModalBottomSheet(context:context,isScrollControlled:true,builder:(_)=>const AccountSheet()),icon:const Icon(Icons.account_circle_outlined)),IconButton(onPressed:()=>_openRewards(context),icon:const Icon(Icons.stars_outlined))]),
     body:tab==1?FutureBuilder<List<File>>(future:_saved(),builder:(c,s)=>!s.hasData?const Center(child:CircularProgressIndicator()):s.data!.isEmpty?const Center(child:Text('No offline videos yet.')):ListView(children:s.data!.map((f)=>ListTile(leading:const Icon(Icons.movie),title:Text(f.uri.pathSegments.last),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>PlayerPage(title:f.uri.pathSegments.last,source:f.path,local:true)))).toList()))
     :Column(children:[Padding(padding:const EdgeInsets.all(14),child:TextField(controller:search,onSubmitted:(_)=>_load(),decoration:InputDecoration(hintText:'Search films',prefixIcon:const Icon(Icons.search),suffixIcon:IconButton(onPressed:_load,icon:const Icon(Icons.arrow_forward)),filled:true,border:OutlineInputBorder(borderRadius:BorderRadius.circular(16))))),
     Expanded(child:loading?const Center(child:CircularProgressIndicator()):error!=null?Center(child:Text(error!)):films.isEmpty?const Center(child:Text('No licensed results found.')):RefreshIndicator(onRefresh:_load,child:ListView.builder(itemCount:films.length,itemBuilder:(c,i){final f=films[i];return Card(child:ListTile(leading:const Icon(Icons.movie_creation_outlined),title:Text(f.title,maxLines:2,overflow:TextOverflow.ellipsis),subtitle:const Text('Licence metadata filter applied'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>FilmPage(film:f))));})))])
