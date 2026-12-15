@@ -74,7 +74,7 @@ class HomePage extends StatefulWidget { const HomePage({super.key}); @override S
 class _HomePageState extends State<HomePage> {
   final search=TextEditingController(); List<Film> films=[]; bool loading=true; String? error; int tab=0;
   @override void initState(){super.initState(); _load();}
-  Future<void> _load() async {setState(()=>loading=true); try {final x=await Catalog.search(search.text); if(mounted)setState(()=>films=x);} catch(e){if(mounted)setState(()=>error=e.toString());} finally{if(mounted)setState(()=>loading=false);}}
+  Future<void> _load() async {setState(() { loading=true; error=null; }); try {final x=await Catalog.search(search.text); if(mounted)setState(()=>films=x);} catch(e){if(mounted)setState(()=>error=e.toString());} finally{if(mounted)setState(()=>loading=false);}}
   Future<List<File>> _saved() async {final d=await getApplicationDocumentsDirectory(); final dir=Directory('${d.path}/downloads'); if(!await dir.exists())return []; return dir.list().where((e)=>e is File && e.path.endsWith('.mp4')).cast<File>().toList();}
   @override Widget build(BuildContext context)=>Scaffold(
     appBar:AppBar(title:const Text('MOVIEBOX',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:2)),actions:[IconButton(onPressed:()=>showModalBottomSheet(context:context,isScrollControlled:true,builder:(_)=>const AccountSheet()),icon:const Icon(Icons.account_circle_outlined)),IconButton(onPressed:()=>_openRewards(context),icon:const Icon(Icons.stars_outlined))]),
