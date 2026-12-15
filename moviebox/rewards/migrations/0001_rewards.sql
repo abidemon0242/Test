@@ -39,3 +39,8 @@ CREATE INDEX IF NOT EXISTS idx_ledger_user_created
   ON reward_ledger(user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_redemptions_user_created
   ON redemptions(user_id, created_at DESC);
+
+-- Prevent duplicate ledger entries for the same reward event.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_reward_ledger_unique_reference
+  ON reward_ledger(user_id, reason, reference_id)
+  WHERE reference_id IS NOT NULL;
