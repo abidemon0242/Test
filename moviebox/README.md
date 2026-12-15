@@ -21,19 +21,26 @@ Cloudflare Worker + D1. The API expects an HS256 JWT in the Authorization header
 ### Setup
 
 1. Create a Cloudflare D1 database.
-2. Apply `migrations/0001_rewards.sql`.
+2. Apply `rewards/migrations/0001_rewards.sql`.
 3. Configure `DB` in the Worker and set the `JWT_SECRET` secret in Cloudflare.
-4. Deploy this Worker.
-5. Integrate your app's real authentication provider so it issues JWTs with a stable `sub` claim.
+4. Replace the placeholder D1 database ID in `rewards/worker/wrangler.toml`.
+5. Deploy the Worker.
+6. Integrate your app's real authentication provider so it issues JWTs with a stable `sub` claim.
 
 No API keys or secrets belong in this repository.
 
-### Endpoints
+### API endpoints
 
 - `GET /api/rewards/me` — points balance, streak and catalogue.
 - `POST /api/rewards/check-in` — claim the daily 500 points and eligible 7-day streak bonus.
 - `POST /api/rewards/redeem` — redeem an app Premium pass using points.
 
-### Important
+## Flutter UI
 
-This is the first backend slice, not a finished APK or a production-ready full app. Mission rewards, referrals and the Flutter rewards screen should be added after authentication is connected and tested. The server must verify mission completion itself; never award points merely because a client says a task was completed.
+The starter UI and HTTP client are in `rewards/flutter/lib/`. Add the `http` package to the eventual Flutter app, create a `RewardsApi` using the deployed Worker URL and your existing secure access-token provider, then open `RewardsScreen(api: api)`.
+
+## Not finished yet
+
+This is the first rewards implementation slice, not a finished APK or production-ready app. It still needs integration with the actual Flutter app, authentication provider, deployed D1 database, and end-to-end tests. Missions, referrals, and any viewing-based tasks should be added only when the server can verify completion independently; never award points merely because a client says a task was completed.
+
+**Scope:** Points and Premium passes work only inside this app. They do not generate MovieBox redeem tokens or grant MovieBox membership.
