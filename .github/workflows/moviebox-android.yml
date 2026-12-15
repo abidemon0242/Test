@@ -1,4 +1,4 @@
-name: MovieBox Android APK
+name: CineShelf Android APK
 on:
   workflow_dispatch:
   push:
@@ -19,33 +19,24 @@ jobs:
           cache: true
       - name: Generate clean Android project
         run: |
-          flutter create --platforms=android --org com.abidemon0242 --project-name moviebox_personal /tmp/moviebox-build
-          cp -R moviebox/app/lib/. /tmp/moviebox-build/lib/
-          cp moviebox/app/pubspec.yaml /tmp/moviebox-build/pubspec.yaml
-          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/' /tmp/moviebox-build/android/app/build.gradle.kts
-          sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET"/>' /tmp/moviebox-build/android/app/src/main/AndroidManifest.xml
+          flutter create --platforms=android --org com.abidemon0242 --project-name cineshelf /tmp/cineshelf-build
+          cp -R moviebox/app/lib/. /tmp/cineshelf-build/lib/
+          cp moviebox/app/pubspec.yaml /tmp/cineshelf-build/pubspec.yaml
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/' /tmp/cineshelf-build/android/app/build.gradle.kts
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET"/>' /tmp/cineshelf-build/android/app/src/main/AndroidManifest.xml
       - name: Install dependencies
-        working-directory: /tmp/moviebox-build
+        working-directory: /tmp/cineshelf-build
         run: flutter pub get
       - name: Build debug APK
-        working-directory: /tmp/moviebox-build
+        working-directory: /tmp/cineshelf-build
         env:
-          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
-          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
-          FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
-          FIREBASE_MESSAGING_SENDER_ID: ${{ vars.FIREBASE_MESSAGING_SENDER_ID }}
           REWARDS_API_URL: ${{ vars.REWARDS_API_URL }}
         run: |
-          flutter build apk --debug \
-            --dart-define=FIREBASE_PROJECT_ID="$FIREBASE_PROJECT_ID" \
-            --dart-define=FIREBASE_API_KEY="$FIREBASE_API_KEY" \
-            --dart-define=FIREBASE_APP_ID="$FIREBASE_APP_ID" \
-            --dart-define=FIREBASE_MESSAGING_SENDER_ID="$FIREBASE_MESSAGING_SENDER_ID" \
-            --dart-define=REWARDS_API_URL="$REWARDS_API_URL"
+          flutter build apk --debug --dart-define=REWARDS_API_URL="$REWARDS_API_URL"
           mkdir -p "$GITHUB_WORKSPACE/moviebox/app/build"
           cp build/app/outputs/flutter-apk/app-debug.apk "$GITHUB_WORKSPACE/moviebox/app/build/app-debug.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: moviebox-personal-debug-apk
+          name: cineshelf-personal-debug-apk
           path: moviebox/app/build/app-debug.apk
           retention-days: 14
