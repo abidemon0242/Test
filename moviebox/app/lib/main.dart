@@ -12,12 +12,13 @@ import 'rewards_screen.dart';
 const projectId = String.fromEnvironment('FIREBASE_PROJECT_ID');
 const apiKey = String.fromEnvironment('FIREBASE_API_KEY');
 const appId = String.fromEnvironment('FIREBASE_APP_ID');
+const senderId = String.fromEnvironment('FIREBASE_MESSAGING_SENDER_ID');
 const rewardsUrl = String.fromEnvironment('REWARDS_API_URL');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   if (projectId.isNotEmpty && apiKey.isNotEmpty && appId.isNotEmpty) {
-    await Firebase.initializeApp(options: FirebaseOptions(apiKey: apiKey, appId: appId, messagingSenderId: '0', projectId: projectId));
+    await Firebase.initializeApp(options: FirebaseOptions(apiKey: apiKey, appId: appId, messagingSenderId: senderId, projectId: projectId));
   }
   runApp(const MovieBoxApp());
 }
