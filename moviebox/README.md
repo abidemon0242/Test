@@ -16,7 +16,7 @@ This folder is a separate app workspace. Existing website files in the repositor
 
 ## Backend
 
-Cloudflare Worker + D1. The API expects an HS256 JWT in the Authorization header. The token must be issued by your app's trusted authentication service; never accept a user ID supplied in a request body.
+Cloudflare Worker + D1. The API verifies Firebase Authentication ID tokens (RS256) against Google's published signing keys. Set FIREBASE_PROJECT_ID to the same Firebase project used by the Android app. User IDs are read only from the verified token; never accept a user ID supplied in a request body.
 
 ### Setup
 
@@ -41,6 +41,6 @@ The starter UI and HTTP client are in `rewards/flutter/lib/`. Add the `http` pac
 
 ## Not finished yet
 
-This is the first rewards implementation slice, not a finished APK or production-ready app. It still needs integration with the actual Flutter app, authentication provider, deployed D1 database, and end-to-end tests. Missions, referrals, and any viewing-based tasks should be added only when the server can verify completion independently; never award points merely because a client says a task was completed.
+The code is an MVP and still requires a real D1 database, Worker deployment, Firebase project configuration, Android build verification, and end-to-end testing before production use. Missions, referrals, and any viewing-based tasks should be added only when the server can verify completion independently; never award points merely because a client says a task was completed.
 
 **Scope:** Points and Premium passes work only inside this app. They do not generate MovieBox redeem tokens or grant MovieBox membership.
