@@ -1,13 +1,14 @@
-name = "moviebox-rewards-api"
+name = "cineshelf-rewards-api"
 main = "src/index.js"
 compatibility_date = "2026-12-15"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "moviebox-rewards"
+database_name = "cineshelf-rewards"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
 
 [vars]
-# Set APP_ORIGIN to your app's web origin if you have one.
+# Optional allowed web origin. The Android client does not need a browser origin.
 APP_ORIGIN = ""
-FIREBASE_PROJECT_ID = "REPLACE_WITH_FIREBASE_PROJECT_ID"
+# Configure the signing key outside this file:
+#   npx wrangler secret put SESSION_SECRET
