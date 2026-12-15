@@ -83,8 +83,15 @@ async function authenticate(request, secret) {
   }
 }
 
-function utcDate() {
-  return new Date().toISOString().slice(0, 10);
+function dhakaDate(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
 }
 
 async function getWallet(db, userId) {
@@ -100,7 +107,7 @@ async function me(db, userId) {
   ).bind(userId).all();
   const dates = (rows.results || []).map(row => row.claim_date);
   let streak = 0;
-  const today = utcDate();
+  const today = dhakaDate();
   let expected = dates[0] === today
     ? today
     : new Date(Date.now() - 86400000).toISOString().slice(0, 10);
@@ -126,7 +133,7 @@ async function me(db, userId) {
 }
 
 async function checkIn(db, userId) {
-  const today = utcDate();
+  const today = dhakaDate();
   const before = await me(db, userId);
   if (before.checkedInToday) {
     return { ...(await me(db, userId)), claimed: false, awarded: 0, message: "Already checked in today." };
