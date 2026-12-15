@@ -73,7 +73,8 @@ async function me(db, userId) {
     streak++;
     expected = new Date(Date.parse(expected + "T00:00:00Z") - 86400000).toISOString().slice(0, 10);
   }
-  return { balance, streak, checkedInToday: dates.includes(today), dailyReward: DAILY_POINTS, nextStreakBonusAt: Math.ceil((streak + 1) / 7) * 7, catalogue: CATALOG };
+  const premium = await db.prepare("SELECT MAX(expires_at) AS expires_at FROM redemptions WHERE user_id = ? AND status = 'active' AND expires_at > ?").bind(userId, new Date().toISOString()).first();
+  return { balance, streak, checkedInToday: dates.includes(today), dailyReward: DAILY_POINTS, nextStreakBonusAt: Math.ceil((streak + 1) / 7) * 7, premiumActive: Boolean(premium?.expires_at), premiumExpiresAt: premium?.expires_at ?? null, catalogue: CATALOG };
 }
 
 async function checkIn(db, userId) {
@@ -100,7 +101,9 @@ async function redeem(db, userId, body) {
   if (!reward) return json({ error: "Unknown reward." }, 400);
   const id = crypto.randomUUID();
   const now = new Date();
-  const expires = new Date(now.getTime() + reward.days * 86400000).toISOString();
+  const current = await db.prepare("SELECT MAX(expires_at) AS expires_at FROM redemptions WHERE user_id = ? AND status = 'active' AND expires_at > ?").bind(userId, now.toISOString()).first();
+  const startsAt = current?.expires_at ? new Date(current.expires_at) : now;
+  const expires = new Date(startsAt.getTime() + reward.days * 86400000).toISOString();
 
   const results = await db.batch([
     db.prepare("UPDATE wallets SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ? AND balance >= ?").bind(reward.cost, userId, reward.cost),
