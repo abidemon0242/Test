@@ -123,7 +123,7 @@ export default {
       "vary": "Origin",
     };
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-    const userId = await authenticate(request, env.JWT_SECRET);
+    const userId = await authenticate(request, env.FIREBASE_PROJECT_ID);
     if (!userId) return json({ error: "Authentication required." }, 401);
     if (!env.DB) return json({ error: "Database binding DB is missing." }, 500);
 
