@@ -54,7 +54,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
       await widget.api.redeem(id);
       await _load();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$title activated in your app.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$title entitlement recorded. Premium-only features are not implemented in this MVP yet.')));
     } catch (e) {
       if (mounted) setState(() => error = e.toString().replaceFirst('Exception: ', ''));
     } finally {
@@ -116,6 +116,18 @@ class _RewardsScreenState extends State<RewardsScreen> {
                   const SizedBox(height: 10),
                   const Text('A 1,000-point bonus is added at every 7-day streak.', style: TextStyle(color: Colors.white70)),
                   const SizedBox(height: 26),
+                  if (data?['premiumActive'] == true) ...[
+                    Text('APP PREMIUM ACTIVE', style: TextStyle(color: Color(0xFFB8A5FF), fontWeight: FontWeight.bold)),
+                    Text('Expires: ${data?['premiumExpiresAt'] ?? 'unknown'}', style: const TextStyle(color: Colors.white70)),
+                    const SizedBox(height: 18),
+                  ],
+                  if (data?['premiumActive'] == true) ...[
+                    const Text('APP PREMIUM PASS RECORDED',
+                        style: TextStyle(color: Color(0xFFB8A5FF), fontWeight: FontWeight.bold)),
+                    Text('Valid until: ${data?['premiumExpiresAt'] ?? 'unknown'}',
+                        style: const TextStyle(color: Colors.white70)),
+                    const SizedBox(height: 18),
+                  ],
                   const Text('REDEEM REWARDS', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
                   const SizedBox(height: 12),
                   ...catalogue.entries.map((entry) {
@@ -137,7 +149,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
                   }),
                   const SizedBox(height: 12),
                   const Text(
-                    'Points and Premium passes work only inside this app. They are not MovieBox tokens or MovieBox membership.',
+                    'Points and Premium passes are app-only, not MovieBox membership. Premium-only app features are not implemented in this MVP yet.',
                     style: TextStyle(color: Colors.white54, fontSize: 12),
                   ),
                 ],
