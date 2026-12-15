@@ -18,22 +18,33 @@ function b64url(input) {
   return Uint8Array.from(atob(input.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - input.length % 4) % 4)), c => c.charCodeAt(0));
 }
 
-async function authenticate(request, secret) {
+let firebaseKeys = null;
+let firebaseKeysFetchedAt = 0;
+async function authenticate(request, projectId) {
   const header = request.headers.get("authorization") || "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   const parts = token.split(".");
-  if (!secret || parts.length !== 3) return null;
+  if (!projectId || parts.length !== 3) return null;
   try {
-    const headerData = JSON.parse(new TextDecoder().decode(b64url(parts[0])));
+    const head = JSON.parse(new TextDecoder().decode(b64url(parts[0])));
     const payload = JSON.parse(new TextDecoder().decode(b64url(parts[1])));
-    if (headerData.alg !== "HS256" || !payload.sub || (payload.exp && payload.exp <= Math.floor(Date.now() / 1000))) return null;
-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-    const signed = new TextEncoder().encode(parts[0] + "." + parts[1]);
-    const valid = await crypto.subtle.verify("HMAC", key, b64url(parts[2]), signed);
-    return valid ? String(payload.sub).slice(0, 128) : null;
-  } catch {
-    return null;
-  }
+    const now = Math.floor(Date.now() / 1000);
+    if (head.alg !== "RS256" || !head.kid || !payload.sub || payload.sub.length > 128 ||
+        payload.aud !== projectId || payload.iss !== `https://securetoken.google.com/${projectId}` ||
+        !payload.exp || payload.exp <= now || !payload.iat || payload.iat > now + 60 ||
+        !payload.auth_time || payload.auth_time > now + 60) return null;
+    if (!firebaseKeys || Date.now() - firebaseKeysFetchedAt > 3600000) {
+      const response = await fetch("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com");
+      if (!response.ok) return null;
+      firebaseKeys = (await response.json()).keys || [];
+      firebaseKeysFetchedAt = Date.now();
+    }
+    const jwk = firebaseKeys.find(k => k.kid === head.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+    return valid ? String(payload.sub) : null;
+  } catch { return null; }
 }
 
 function utcDate() {
