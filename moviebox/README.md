@@ -6,7 +6,7 @@ CineShelf is an independent Android media-player MVP. It searches Internet Archi
 
 The app does not require email, password, Firebase, or a user account. On first use, it creates a random installation ID and exchanges it for a signed anonymous session. The server stores the points wallet, check-ins, reward ledger, and app-Premium redemption records in Cloudflare D1.
 
-- Daily check-in: 500 app points.
+- Daily check-in: 500 app points; the daily reward resets at midnight Bangladesh time (Asia/Dhaka).
 - Every 7-day consecutive streak: 1,000 bonus points.
 - App Premium — 1 day: 300 points.
 - App Premium — 7 days: 1,000 points.
