@@ -10,3 +10,4 @@ database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
 [vars]
 # Set APP_ORIGIN to your app's web origin if you have one.
 APP_ORIGIN = ""
+FIREBASE_PROJECT_ID = "REPLACE_WITH_FIREBASE_PROJECT_ID"
