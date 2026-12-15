@@ -1,0 +1,12 @@
+name = "moviebox-rewards-api"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "moviebox-rewards"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+# Set APP_ORIGIN to your app's web origin if you have one.
+APP_ORIGIN = ""
