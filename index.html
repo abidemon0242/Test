@@ -481,7 +481,9 @@ function escapeHTML(value){
 }
 
 async function api(path, options={}){
-  const response = await fetch(path, {\n    credentials: 'same-origin',\n    cache: 'no-store',
+  const response = await fetch(path, {
+    credentials: 'same-origin',
+    cache: 'no-store',
     ...options,
     headers: {'Content-Type':'application/json', ...(options.headers || {})}
   });
