@@ -1112,9 +1112,9 @@ async function loadSourceAdaptations(sourceId){
     const items=result.adaptations||[];
     if(!items.length){$('sourceAdaptationHistory').textContent='No adaptation candidates staged for this repository.';return;}
     $('sourceAdaptationHistory').innerHTML=items.map(item=>
-      '<div class="source-history-item" style="cursor:default">'+
+      '<button type="button" class="source-history-item" data-adaptation-id="'+escapeHTML(item.adaptation_id)+'">'+
       '<span><b>'+escapeHTML((item.symbols||[]).join(', '))+'</b><small> · '+escapeHTML(item.source_path)+' · '+escapeHTML(item.license_id)+'</small></span>'+
-      '<small>'+escapeHTML(item.status)+'</small></div>'
+      '<small>'+escapeHTML(item.status)+'</small></button>'
     ).join('');
   }catch(error){$('sourceAdaptationHistory').textContent='Adaptation history unavailable: '+error.message;}
 }
@@ -1154,6 +1154,24 @@ async function extractSelectedSourceComponents(){
   }
 }
 $('extractSourceComponents').addEventListener('click',extractSelectedSourceComponents);
+$('sourceAdaptationHistory').addEventListener('click',async event=>{
+  const button=event.target.closest('[data-adaptation-id]');
+  if(!button||!currentSourceId)return;
+  try{
+    const id=button.dataset.adaptationId;
+    const result=await api('/api/sources/'+encodeURIComponent(currentSourceId)+'/adaptations/'+encodeURIComponent(id));
+    const item=result.adaptation;
+    if(!item)throw new Error('Saved adaptation was not found.');
+    currentAdaptationId=id;
+    $('sourceAdaptationCode').textContent=item.candidate_code||'Candidate code unavailable.';
+    $('sourceAdaptationStatus').textContent=
+      'Loaded saved candidate · '+item.license_id+' ('+item.license_class+') · symbols: '+(item.symbols||[]).join(', ')+
+      ' · dependencies: '+((item.external_dependencies||[]).join(', ')||'none detected')+
+      ' · unresolved names: '+((item.unresolved_names||[]).join(', ')||'none detected')+
+      ' · staged only; not executed or integrated.';
+    $('downloadSourceAdaptation').disabled=false;
+  }catch(error){$('sourceAdaptationStatus').textContent='Could not load saved candidate: '+error.message;}
+});
 $('downloadSourceAdaptation').addEventListener('click',()=>{
   if(!currentAdaptationId)return;
   const link=document.createElement('a');
@@ -1195,6 +1213,12 @@ $('sourceFiles').addEventListener('change',()=>{
 $('sourceFiles').addEventListener('change',()=>{
   const file=(currentSourceReport?.files||[]).find(item=>item.path===$('sourceFiles').value);
   $('extractSourceComponents').disabled=!file||file.language!=='Python';
+  currentAdaptationId=null;
+  $('downloadSourceAdaptation').disabled=true;
+  $('sourceAdaptationCode').textContent='Select “Extract & stage adaptation” to prepare this file.';
+  $('sourceAdaptationStatus').textContent=file&&file.language==='Python'
+    ? 'Python file selected. Extraction will preserve licence and provenance.'
+    : 'Select a Python source file to stage an adaptation.';
 });
 
 async function loadLocalModelStatus(){
