@@ -124,6 +124,29 @@
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
+  .wrap>.card#providers,.wrap>.card#catalog,.wrap>.card#routing,.wrap>.card#strategy,.wrap>.card#telemetry{display:none!important}
+  .wrap>.card#sourceLab,.wrap>.card#localModel{grid-column:1/-1}
+  .source-card,.local-model-card{background:linear-gradient(145deg,rgba(10,30,48,.98),rgba(12,22,38,.98))!important;border-color:rgba(94,175,224,.30)!important}
+  .source-status-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .source-state{font-size:9px;letter-spacing:.12em;color:#64e2c2;border:1px solid rgba(100,226,194,.25);border-radius:99px;padding:6px 9px}
+  .source-state.pending{color:#f4c66f;border-color:rgba(244,198,111,.25)}
+  .source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}
+  .source-item{border:1px solid rgba(114,167,210,.20);border-radius:13px;padding:14px;background:rgba(3,12,23,.58);min-width:0}
+  .source-number{color:#77c9ff;font-size:9px;letter-spacing:.13em;font-weight:800}
+  .source-item h3{font-size:15px;color:#f0f6ff;margin:7px 0}
+  .source-item p{font-size:12px;line-height:1.65;color:#9eb1ca;min-height:60px}
+  .source-tags{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+  .source-tags span{font-size:9px;color:#b8cce4;border:1px solid rgba(117,158,200,.21);border-radius:99px;padding:4px 7px}
+  .source-item a,.source-download{font-size:11px;color:#7ecfff;text-decoration:none;font-weight:700}
+  .source-pipeline{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:13px;border:1px solid rgba(114,167,210,.18);border-radius:12px;background:rgba(7,18,31,.7);margin:14px 0}
+  .source-pipeline div{display:grid;gap:3px}.source-pipeline b{font-size:10px;color:#d9eaff}.source-pipeline small{font-size:9px;color:#7f96b3}.source-pipeline>span{color:#5ca9dd}
+  .source-download{display:inline-block;margin-top:6px;padding:9px 12px;border:1px solid rgba(94,175,224,.24);border-radius:9px;background:rgba(23,72,112,.2)}
+  .runtime-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+  .runtime-grid>div{padding:12px;border:1px solid rgba(114,167,210,.19);border-radius:11px;background:rgba(3,12,23,.57);display:grid;gap:5px}
+  .runtime-label{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#8298b4}
+  .runtime-grid strong{font-size:11px;color:#cfe2f8;overflow-wrap:anywhere}.runtime-grid strong.runtime-warn{color:#f0c36c}
+  @media(max-width:700px){.source-grid{grid-template-columns:1fr}.source-pipeline{overflow-x:auto;justify-content:flex-start}.source-pipeline>div{min-width:100px}.runtime-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
   .optional-label{display:inline-block;margin-left:8px;color:#7d91ad;font-size:8px;letter-spacing:.09em;font-weight:700}
   .source-card{grid-column:1/-1!important;border-color:rgba(75,189,223,.35)!important;background:linear-gradient(130deg,rgba(13,32,52,.98),rgba(14,26,45,.97))!important}
   .source-card .panel-kicker{margin-bottom:7px}
@@ -149,6 +172,7 @@
   .source-capability .match-tag{color:#75d9bd}
   .source-symbols{margin-top:9px;color:#8fa5c1;font-size:10px;max-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
   .source-code-panel{margin-top:10px}
+  .source-analysis-panel{margin-top:10px}
   .source-code{max-height:520px;min-height:180px;overflow:auto;margin:0;padding:13px;background:#050b14;border:1px solid rgba(111,164,212,.15);border-radius:9px;color:#d5e5f8;font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:4}
   .source-history{display:grid;gap:7px;max-height:230px;overflow:auto}
   .source-history-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:rgba(9,20,34,.65);border:1px solid rgba(111,164,212,.16);box-shadow:none;color:#bfd8f0}
@@ -156,8 +180,8 @@
   .source-history-item span{min-width:0;overflow-wrap:anywhere}
   @media(max-width:680px){.source-input-grid,.source-detail-grid{grid-template-columns:1fr}.source-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.source-actions button{flex:1 1 100%}}
 
-
-  .wrap{display:none}
+  #horizonWorkspace{display:none}
+  #providers,#catalog,#routing,#strategy,#telemetry,#automation{display:none!important}
   .login-gate{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 18% 10%,rgba(36,109,202,.25),transparent 38%),linear-gradient(145deg,#070b13,#091322 60%,#080e19)}
   .login-card{width:min(440px,100%);padding:30px;border:1px solid rgba(121,168,223,.24);border-radius:22px;background:rgba(12,22,38,.94);box-shadow:0 25px 80px rgba(0,0,0,.36)}
   .login-mark{color:#f2f7ff;font-size:15px;font-weight:850;letter-spacing:.18em}
@@ -177,13 +201,15 @@
 <body>
 <div id="loginGate" class="login-gate">
   <main class="login-card">
-    <div class="login-mark">HORIZON <span>PRIVATE SYSTEM</span></div>
-    <p class="login-eyebrow">SECURE ADMIN ACCESS</p>
+    <div class="login-mark">HORIZON <span>PRIVATE INTELLIGENCE SYSTEM</span></div>
+    <p class="login-eyebrow">SECURE CONTROL CENTRE</p>
     <h1>Welcome back.</h1>
-    <p>Sign in to your private Horizon Model Lab workspace.</p>
-    <form id="horizonLoginForm"><label for="horizonPassword">Control Centre password</label>
+    <p>Sign in to access your private Horizon Model Lab and live testing workspace.</p>
+    <form id="horizonLoginForm">
+      <label for="horizonPassword">Control Centre password</label>
       <input id="horizonPassword" type="password" autocomplete="current-password" maxlength="256" required>
-      <button id="horizonLoginButton" type="submit">Unlock workspace</button></form>
+      <button id="horizonLoginButton" type="submit">Unlock workspace</button>
+    </form>
     <div id="horizonLoginMessage" role="status">Checking secure session…</div>
     <button id="horizonRetryButton" class="ghost" type="button">Retry backend connection</button>
   </main>
@@ -195,8 +221,8 @@
       <span><b>HORIZON</b><small>PRIVATE INTELLIGENCE SYSTEM</small></span>
     </a>
     <nav class="main-nav" aria-label="Control centre sections">
-      <a href="#providers">Providers</a><a href="#routing">Routing</a>
-      <a href="#sourceLearning">Source Learning</a><a href="#workspace">Live testing</a>
+      <a href="#sourceLearning">Source learning</a><a href="#localModel">Model runtime</a>
+      <a href="#workspace">Live testing</a>
       <a href="#agents">Agent engine</a><a href="#integrations">Integrations</a>
     </nav>
     <div class="header-actions"><span class="secure-tag"><i></i> PRIVATE · FREE-FIRST</span><button id="horizonLogout" class="ghost" type="button">Sign out</button></div>
@@ -204,8 +230,8 @@
   <section class="intro-row" id="top">
     <div>
       <p class="eyebrow">HORIZON MODEL LAB <span> / </span> CONTROL PLANE</p>
-      <h1>Study the source.<br><em>Build independent intelligence.</em></h1>
-      <p class="sub">A source-first intelligence workspace for open-source architecture research, independent capability development and autonomous project verification.</p>
+      <h1>Control the intelligence.<br><em>Measure every capability.</em></h1>
+      <p class="sub">A unified command workspace for model access, intelligent routing, multi-model evaluation and autonomous project execution.</p>
     </div>
     <div class="intro-aside">
       <span class="orb-large"><i></i><i></i><i></i></span>
@@ -215,16 +241,16 @@
   <div class="statusline" id="coreStatus">Checking Horizon Core…</div>
 
   <div class="banner" id="mockBanner">
-    Private hosted mode: saved credentials are encrypted by Horizon. This page never receives stored keys.
+    Horizon uses its own pretrained model runtime when the remote GPU worker and weights are configured. Provider inference is disabled in local-weights mode.
   </div>
 
   <div class="card" id="providers">
-    <h2>External model API adapters <span class="optional-label">OPTIONAL · NOT USED BY SOURCE LEARNING</span></h2>
+    <h2>1. Connect a provider</h2>
     <label for="provider">Provider</label>
     <select id="provider"></select>
     <label for="accountLabel">Account label</label>
     <input id="accountLabel" type="text" placeholder="e.g. primary, backup, work">
-    <label for="key">Optional external provider API key (encrypted storage; not used by Source Learning)</label>
+    <label for="key">API key (encrypted local storage; never shown again)</label>
     <input id="key" type="password" placeholder="paste key" autocomplete="off">
     <label style="display:flex;gap:8px;align-items:center">
       <input id="defaultAccount" type="checkbox" checked style="width:auto;min-height:0">
@@ -289,6 +315,21 @@
     <h2>Router decision (last)</h2>
     <div id="routerOut" class="muted">No route yet.</div>
   </div>
+  <div class="card source-card" id="sourceLab">
+    <div class="panel-kicker">01 / OPEN-SOURCE INTELLIGENCE · SOURCE-FIRST</div>
+    <h2>Horizon Source Intelligence</h2>
+    <p class="muted">Study real model/runtime implementations, adapt licensed components into Horizon, then benchmark their behaviour against verified test cases. This is source and weight integration—not external model API orchestration.</p>
+    <div class="source-status-row"><span class="source-state">SOURCE REVIEW TRACK</span><span class="source-state pending">WEIGHTED INFERENCE REQUIRES GPU WORKER</span></div>
+    <div class="source-grid">
+      <article class="source-item"><div class="source-number">AGENT ENGINE · ADAPTED</div><h3>Odysseus</h3><p>Adapted its tool-effect classification, immutable capability records and fail-closed permission registry into Horizon's existing RoleExecutor.</p><div class="source-tags"><span>AGPL-3.0-or-later</span><span>Python</span></div><a href="https://github.com/odysseus-dev/odysseus/tree/dev/src" target="_blank" rel="noopener noreferrer">Inspect upstream source ↗</a></article>
+      <article class="source-item"><div class="source-number">PRETRAINED WEIGHTS · CANDIDATE</div><h3>Qwen4-35B-A3B</h3><p>Candidate local weight release for evaluation. Check its exact weight licence, architecture requirements and GPU memory before installation.</p><div class="source-tags"><span>Model card checked per release</span><span>Transformers</span></div><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">Inspect exact model card ↗</a></article>
+      <article class="source-item"><div class="source-number">LOCAL INFERENCE · MIT</div><h3>llama.cpp</h3><p>Local GGUF loading, memory mapping, quantised inference and GPU offload. Used through Horizon's local runtime adapter.</p><div class="source-tags"><span>MIT</span><span>GGUF</span><span>GPU offload</span></div><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">Inspect runtime source ↗</a></article>
+      <article class="source-item"><div class="source-number">GPU SERVING · APACHE-2.0</div><h3>vLLM</h3><p>Study paged attention and continuous batching for a later high-throughput GPU worker. It is not bundled into the lightweight control service.</p><div class="source-tags"><span>Apache-2.0</span><span>CUDA</span></div><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer">Inspect runtime source ↗</a></article>
+    </div>
+    <div class="source-pipeline"><div><b>01 Read</b><small>Source + commit</small></div><span>→</span><div><b>02 Map</b><small>Architecture + licence</small></div><span>→</span><div><b>03 Test</b><small>Weakness evidence</small></div><span>→</span><div><b>04 Adapt</b><small>Horizon-native code</small></div><span>→</span><div><b>05 Verify</b><small>Regression suite</small></div></div>
+    <p class="fineprint">Source code, model weights, tokenizers, datasets and runtime dependencies are tracked separately. Odysseus-derived code retains its AGPL notice. Model weights are not downloaded automatically.</p>
+    <a class="source-download" href="/api/source-code.zip">Download deployed corresponding source + licence notices ↗</a>
+  </div>
   <div class="card source-card" id="sourceLearning">
     <div class="panel-kicker">01 / SOURCE INTELLIGENCE · CODE FIRST · NO MODEL-PROVIDER APIS</div>
     <h2>Horizon Source Learning Engine</h2>
@@ -321,15 +362,29 @@
       <div class="source-subhead"><strong>Source reader</strong><span id="sourceFileMeta">Read-only · not executed</span></div>
       <pre id="sourceCode" class="source-code">Select an indexed source file and choose “Read selected file”.</pre>
     </section>
+    <section class="source-subpanel source-analysis-panel">
+      <div class="source-subhead"><strong>Horizon local-model analysis</strong><span>Requires Horizon pretrained weights</span></div>
+      <p class="muted">When the Horizon GPU worker and pretrained weights are ready, Horizon's own model can study indexed source code, identify evidence-backed strengths and weaknesses, compare capabilities with Horizon, and propose independently designed improvements. No provider inference API is used and no model weights are changed.</p>
+      <div class="row source-actions"><button id="analyseSource" disabled>Analyse with Horizon's local model</button></div>
+      <div id="sourceAnalysisStatus" class="statusline">Static indexing is available now. Local AI analysis requires the Horizon model runtime to be ready.</div>
+      <pre id="sourceAnalysis" class="source-code">No local-model analysis saved for this repository.</pre>
+    </section>
     <section class="source-subpanel">
       <div class="source-subhead"><strong>Previously inspected repositories</strong><span>Local source index</span></div>
       <div id="sourceHistory" class="source-history">No repository scans stored yet.</div>
     </section>
-    <p class="fineprint">The scanner reads public GitHub tree and raw-file endpoints only; these are source-hosting requests, not AI inference/provider APIs. Analysis is static and heuristic. It does not claim semantic understanding, automatically rewrite upstream code, or transfer pretrained model weights. License text and source provenance are retained with each record.</p>
+    <p class="fineprint">Repository scanning uses public source-hosting endpoints, not AI-provider inference APIs. Static capability mapping is the first pass; optional semantic analysis uses only Horizon’s own locally loaded pretrained model after the remote GPU worker is ready. It never executes repository code, modifies model weights or copies entire repositories into Horizon.</p>
+  </div>
+  <div class="card local-model-card" id="localModel">
+    <div class="panel-kicker">02 / HORIZON NATIVE MODEL ENGINE</div>
+    <h2>Pretrained Model Runtime</h2>
+    <p class="muted">Horizon chat and its existing role agents use model weights loaded by a Horizon-controlled remote GPU worker. No phone GPU is used and no third-party model-provider inference API is called.</p>
+    <div class="runtime-grid"><div><span class="runtime-label">Inference mode</span><strong>Horizon local weights</strong></div><div><span class="runtime-label">Remote GPU worker</span><strong id="localModelWorkerState" class="runtime-warn">Checking…</strong></div><div><span class="runtime-label">Pretrained weights</span><strong id="localModelWeightsState" class="runtime-warn">Checking…</strong></div><div><span class="runtime-label">Active model</span><strong id="localModelName">Not installed</strong></div><div><span class="runtime-label">Training</span><strong>Disabled until evaluation is complete</strong></div><div><span class="runtime-label">Paid compute</span><strong>Disabled unless explicitly approved</strong></div></div>
+    <div id="localModelStatus" class="runtime-note">Status loads after sign-in. The control service does not store model weights.</div>
   </div>
   <div class="card" id="workspace">
-    <h2>5. Horizon Chat</h2>
-    <p class="muted">A persistent conversation using the selected per-chat model or automatic provider routing. Chat history stays in local SQLite storage.</p>
+    <h2>5. Horizon Local-Weight Chat</h2>
+    <p class="muted">A persistent conversation powered by Horizon’s locally loaded pretrained weights. Chat history stays in local SQLite storage.</p>
     <div id="chatMessages" class="chat-log" aria-live="polite"><div class="muted">Your conversation will appear here.</div></div>
     <label for="chatInput">Message</label>
     <textarea id="chatInput" class="chat-input" rows="3" placeholder="Message Horizon… (Enter to send, Shift+Enter for a new line)"></textarea>
@@ -863,7 +918,7 @@ async function sendChatMessage(){
   const chatId = $('chatId').value.trim() || 'default';
   if(!message){ $('chatSendStatus').textContent = 'Enter a message first.'; return; }
   $('sendChat').disabled = true;
-  $('chatSendStatus').textContent = 'Horizon is routing your request…';
+  $('chatSendStatus').textContent = 'Horizon is using its local pretrained model…';
   try{
     const result = await api('/api/chat/send', {method:'POST', body:JSON.stringify({chat_id:chatId,message})});
     $('chatInput').value = '';
@@ -915,19 +970,17 @@ $('chatInput').addEventListener('keydown', event => {
   }
 });
 $('testConnection').addEventListener('click', async () => {
-  const chatId = $('chatId').value.trim() || 'default';
   $('testConnection').disabled = true;
-  $('connectionStatus').textContent = 'Sending a real provider chat-completion test…';
+  $('connectionStatus').textContent = 'Sending a test prompt to Horizon’s own local-weight runtime…';
   try{
-    const result = await api('/api/providers/test', {method:'POST', body:JSON.stringify({chat_id:chatId})});
-    $('connectionStatus').textContent = 'Live request succeeded: ' + result.provider + ' / ' + result.model;
+    const result = await api('/api/local-model/test', {method:'POST', body:JSON.stringify({})});
+    $('connectionStatus').textContent = 'Horizon local inference succeeded: ' + (result.model || 'pretrained model');
   }catch(error){
     $('connectionStatus').textContent = error.message;
   }finally{
     $('testConnection').disabled = false;
   }
 });
-
 
 
 let currentSourceId = null;
@@ -963,7 +1016,36 @@ function renderSourceReport(source){
   $('sourceCode').textContent='Select an indexed source file and choose “Read selected file”.';
   $('sourceFileMeta').textContent='Read-only · not executed';
   $('loadSourceFile').disabled=!files.length;
+  $('analyseSource').disabled=false;
+  loadSourceAnalysis(source.source_id);
 }
+async function loadSourceAnalysis(sourceId){
+  try{
+    const result=await api('/api/sources/'+encodeURIComponent(sourceId)+'/analysis');
+    const analysis=result.analysis;
+    $('analyseSource').disabled=!currentSourceId;
+    if(!analysis){$('sourceAnalysis').textContent='No local-model analysis saved yet.';return;}
+    $('sourceAnalysis').textContent=analysis.analysis_text||'';
+    $('sourceAnalysisStatus').textContent='Analysed by '+analysis.model_name+' · '+analysis.backend+' · '+analysis.created_at+' · evidence: '+(analysis.evidence_paths||[]).join(', ');
+  }catch(error){
+    $('sourceAnalysis').textContent='No saved analysis is available: '+error.message;
+  }
+}
+async function analyseSourceWithLocalModel(){
+  if(!currentSourceId){$('sourceAnalysisStatus').textContent='Inspect a repository first.';return;}
+  $('analyseSource').disabled=true;
+  $('sourceAnalysisStatus').textContent='Checking Horizon local pretrained model and preparing source excerpts…';
+  $('sourceAnalysis').textContent='Horizon is analysing the indexed source using its own local weights. This can take time on a free remote GPU.';
+  try{
+    const result=await api('/api/sources/'+encodeURIComponent(currentSourceId)+'/analyse',{method:'POST',body:JSON.stringify({})});
+    $('sourceAnalysis').textContent=result.analysis.analysis_text||'';
+    $('sourceAnalysisStatus').textContent='Completed by '+result.analysis.model_name+' · '+result.analysis.backend+' · saved to source learning memory · no training performed.';
+  }catch(error){
+    $('sourceAnalysisStatus').textContent=error.message;
+    $('sourceAnalysis').textContent='Analysis not completed. Connect Horizon’s own pretrained model runtime first.';
+  }finally{$('analyseSource').disabled=!currentSourceId;}
+}
+$('analyseSource').addEventListener('click',analyseSourceWithLocalModel);
 async function loadSourceReport(sourceId){
   const data=await api('/api/sources/'+encodeURIComponent(sourceId));
   renderSourceReport(data.source);
@@ -1031,40 +1113,67 @@ $('sourceFiles').addEventListener('change',()=>{
     : 'Select a source file to inspect its extracted symbols and imports.';
 });
 
+async function loadLocalModelStatus(){
+  try{
+    const data=await api('/api/local-model/status');
+    const state=data.local_model||{};
+    $('localModelWorkerState').textContent=state.connected===true?'Connected':(state.configured?'Configured · offline':'Not connected');
+    $('localModelWeightsState').textContent=state.ready===true?'Installed and loaded':(state.model_installed?'Installed · not loaded':'Not installed');
+    $('localModelName').textContent=state.worker?.model||state.model||'Not installed';
+    $('localModelStatus').textContent=state.ready===true
+      ? 'Local inference runtime is ready. Chat and role agents use this Horizon-owned model runtime.'
+      : (state.reason||'The remote GPU worker or local pretrained weights are not configured yet.');
+  }catch(error){
+    $('localModelStatus').textContent='Could not read model runtime status: '+error.message;
+    $('localModelWorkerState').textContent='Status unavailable';
+    $('localModelWeightsState').textContent='Unknown';
+  }
+}
 async function loadCoreHealth(){
+  await loadLocalModelStatus();
   try{
     const result = await api('/api/health');
-    $('coreStatus').textContent = 'Core online · ' + result.providers_connected +
-      ' provider account(s) · credential storage: ' + result.credential_encryption;
+    $('coreStatus').textContent = result.inference_mode === 'local_weights'
+      ? 'Core online · Horizon local-weight inference · external provider inference disabled.'
+      : 'Core online · provider mode remains available in this deployment.';
   }catch(error){ $('coreStatus').textContent = 'Core health check failed: ' + error.message; }
 }
 
 async function init(){
   try{
-    await loadProviders();
-    const prefs = await api('/api/preferences');
-    $('globalMode').value = prefs.preferences.default_mode || 'auto';
-    $('objective').value = prefs.preferences.routing_objective || 'capability_first';
-    const preferredProvider = (prefs.preferences.preferred_providers || [])[0] || '';
-    const preferredModel = (prefs.preferences.preferred_models || [])[0] || '';
-    if(preferredProvider){
-      $('globalProvider').value = preferredProvider;
-      await refreshModels(preferredProvider, false);
-      $('globalModel').value = preferredModel;
+    const localStatus=await api('/api/local-model/status');
+    const localMode=localStatus.inference_mode==='local_weights';
+    if(localMode){
+      $('globalMode').value='local_weights';
+      $('globalStatus').textContent='Horizon local weights are the only inference path. Provider routing is disabled.';
+      $('chatMode').value='auto';
+      $('chatMode').disabled=true;
+      $('chatModel').disabled=true;
+    }else{
+      await loadProviders();
+      const prefs = await api('/api/preferences');
+      $('globalMode').value = prefs.preferences.default_mode || 'auto';
+      $('objective').value = prefs.preferences.routing_objective || 'capability_first';
+      const preferredProvider = (prefs.preferences.preferred_providers || [])[0] || '';
+      const preferredModel = (prefs.preferences.preferred_models || [])[0] || '';
+      if(preferredProvider){
+        $('globalProvider').value = preferredProvider;
+        await refreshModels(preferredProvider, false);
+        $('globalModel').value = preferredModel;
+      }
+      $('globalStatus').textContent = prefs.preferences.default_mode === 'manual'
+        ? `Manual default: ${preferredProvider} / ${preferredModel}`
+        : 'Global automatic routing is active.';
     }
-    $('globalStatus').textContent = prefs.preferences.default_mode === 'manual'
-      ? `Manual default: ${preferredProvider} / ${preferredModel}`
-      : 'Global automatic routing is active.';
     await loadChatPreferences();
     await loadConversation();
     const projects = await refreshProjects();
-    if(projects.length){
-      $('projectHistory').value = projects[0].project_id;
-    }
+    if(projects.length) $('projectHistory').value = projects[0].project_id;
   }catch(error){
     $('connStatus').textContent = error.message;
   }
-  $('chatModel').disabled = $('chatMode').value !== 'manual';
+  if($('chatMode').disabled) $('chatModel').disabled=true;
+  else $('chatModel').disabled = $('chatMode').value !== 'manual';
 }
 async function loadIntegrationStatus(){
   try{
@@ -1157,25 +1266,41 @@ async function verifyHorizonSession(){
     if(!status.authenticated){showHorizonLogin('Enter your private Control Centre password.');return;}
     $('loginGate').style.display='none';
     $('horizonWorkspace').style.display='grid';
-    loadCoreHealth();loadIntegrationStatus();await init();await loadSourceHistory();
-  }catch(error){showHorizonLogin('Horizon backend is not reachable yet: '+error.message);}
-  finally{$('horizonRetryButton').disabled=false;}
+    loadCoreHealth();
+    loadLocalModelStatus();
+    loadIntegrationStatus();
+    await init();
+    await loadSourceHistory();
+  }catch(error){
+    showHorizonLogin('Horizon backend is unavailable or waking: '+error.message);
+  }finally{$('horizonRetryButton').disabled=false;}
 }
 $('horizonLoginForm').addEventListener('submit',async event=>{
-  event.preventDefault();const button=$('horizonLoginButton'),message=$('horizonLoginMessage');
+  event.preventDefault();
+  const button=$('horizonLoginButton'),message=$('horizonLoginMessage');
   button.disabled=true;message.textContent='Verifying credentials…';
   try{
-    const response=await fetch('/api/auth/login',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('horizonPassword').value})});
+    const response=await fetch('/api/auth/login',{
+      method:'POST',credentials:'same-origin',cache:'no-store',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:$('horizonPassword').value})
+    });
     const result=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(result.error||'Sign-in failed ('+response.status+')');
-    $('horizonPassword').value='';await verifyHorizonSession();
-  }catch(error){$('horizonPassword').value='';message.textContent=error.message;}
-  finally{button.disabled=false;}
+    $('horizonPassword').value='';
+    await verifyHorizonSession();
+  }catch(error){
+    $('horizonPassword').value='';message.textContent=error.message;
+  }finally{button.disabled=false;}
 });
 $('horizonRetryButton').addEventListener('click',verifyHorizonSession);
 $('horizonLogout').addEventListener('click',async()=>{
-  try{await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});}
-  finally{showHorizonLogin('You have signed out.');}
+  try{
+    await fetch('/api/auth/logout',{
+      method:'POST',credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},body:'{}'
+    });
+  }finally{showHorizonLogin('You have signed out.');}
 });
 verifyHorizonSession();
 
