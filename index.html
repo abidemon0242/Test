@@ -321,7 +321,7 @@
     <div class="source-status-row"><span class="source-state">SOURCE REVIEW TRACK</span><span class="source-state pending">WEIGHTED INFERENCE REQUIRES GPU WORKER</span></div>
     <div class="source-grid">
       <article class="source-item"><div class="source-number">AGENT ENGINE · ADAPTED</div><h3>Odysseus</h3><p>Adapted its tool-effect classification, immutable capability records and fail-closed permission registry into Horizon's existing RoleExecutor.</p><div class="source-tags"><span>AGPL-3.0-or-later</span><span>Python</span></div><a href="https://github.com/odysseus-dev/odysseus/tree/dev/src" target="_blank" rel="noopener noreferrer">Inspect upstream source ↗</a></article>
-      <article class="source-item"><div class="source-number">PRETRAINED WEIGHTS · CANDIDATE</div><h3>Qwen4-35B-A3B</h3><p>Candidate local weight release for evaluation. Check its exact weight licence, architecture requirements and GPU memory before installation.</p><div class="source-tags"><span>Model card checked per release</span><span>Transformers</span></div><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">Inspect exact model card ↗</a></article>
+      <article class="source-item"><div class="source-number">SELF-HOSTED TEST MODEL · DEPLOYMENT TEMPLATE</div><h3>Qwen3-4B-Instruct-2507</h3><p>The current Horizon ZeroGPU worker template loads this pinned 4B checkpoint for initial live inference tests. The worker downloads its weights at startup; they are not installed until the worker deploys and reports ready. Qwen4-35B-A3B remains a separate future evaluation candidate.</p><div class="source-tags"><span>Apache-2.0</span><span>Transformers</span><span>4B parameters</span></div><a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507" target="_blank" rel="noopener noreferrer">Inspect pinned model card ↗</a></article>
       <article class="source-item"><div class="source-number">LOCAL INFERENCE · MIT</div><h3>llama.cpp</h3><p>Local GGUF loading, memory mapping, quantised inference and GPU offload. Used through Horizon's local runtime adapter.</p><div class="source-tags"><span>MIT</span><span>GGUF</span><span>GPU offload</span></div><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">Inspect runtime source ↗</a></article>
       <article class="source-item"><div class="source-number">GPU SERVING · APACHE-2.0</div><h3>vLLM</h3><p>Study paged attention and continuous batching for a later high-throughput GPU worker. It is not bundled into the lightweight control service.</p><div class="source-tags"><span>Apache-2.0</span><span>CUDA</span></div><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer">Inspect runtime source ↗</a></article>
     </div>
@@ -436,7 +436,7 @@
 
   <div class="card" id="integrations">
     <h2>7. GitHub repository and deployment</h2>
-    <p class="muted">Configure GITHUB_TOKEN in the local .env file. Horizon writes only to horizon/* branches and creates a pull request for review; it never merges automatically.</p>
+    <p class="muted">For the deployed website, set GITHUB_TOKEN in Render → horizon-creator-v1 → Environment, then redeploy. For local development only, set it in your local .env file. Keep the token private. Horizon writes only to horizon/* branches and creates a pull request for review; it never merges automatically.</p>
     <label for="githubRepo">Repository (owner/repository)</label>
     <input id="githubRepo" placeholder="owner/repository" autocomplete="off">
     <div class="row" style="margin-top:8px">
@@ -472,7 +472,7 @@
 
   <div class="card" id="automation">
     <h2>8. n8n automation webhook</h2>
-    <p class="muted">Configure N8N_BASE_URL and, when required by your webhook authentication, N8N_WEBHOOK_TOKEN in the local .env file.</p>
+    <p class="muted">For the deployed website, set N8N_BASE_URL and, when required by your webhook authentication, N8N_WEBHOOK_TOKEN in Render → horizon-creator-v1 → Environment. For local development only, use your local .env file. Keep webhook tokens private.</p>
     <label for="n8nPath">Webhook path</label>
     <input id="n8nPath" placeholder="horizon/build-complete">
     <label for="n8nPayload">JSON payload</label>
