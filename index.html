@@ -503,6 +503,10 @@ async function api(path, options={}){
     headers: {'Content-Type':'application/json', ...(options.headers || {})}
   });
   const payload = await response.json().catch(() => ({}));
+  if(response.status === 401){
+    showHorizonLogin('Your secure session expired or was reset after a backend restart. Sign in again to continue.');
+    throw new Error('Your Horizon session has expired. Sign in again to continue.');
+  }
   if(!response.ok) throw new Error(payload.error || `Request failed (${response.status})`);
   return payload;
 }
@@ -1396,6 +1400,7 @@ let horizonSessionProbeController = null;
 let horizonWorkspaceOpened = false;
 
 function showHorizonLogin(message){
+  horizonWorkspaceOpened=false;
   $('horizonWorkspace').setAttribute('inert','');
   $('horizonWorkspace').setAttribute('aria-hidden','true');
   $('loginGate').style.display='grid';
