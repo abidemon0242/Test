@@ -436,7 +436,7 @@
 
   <div class="card" id="integrations">
     <h2>7. GitHub repository and deployment</h2>
-    <p class="muted">Configure GITHUB_TOKEN in the local .env file. Horizon writes only to horizon/* branches and creates a pull request for review; it never merges automatically.</p>
+    <p class="muted">For the deployed website, set GITHUB_TOKEN in Render → horizon-creator-v1 → Environment, then redeploy. For local development only, set it in your local .env file. Keep the token private. Horizon writes only to horizon/* branches and creates a pull request for review; it never merges automatically.</p>
     <label for="githubRepo">Repository (owner/repository)</label>
     <input id="githubRepo" placeholder="owner/repository" autocomplete="off">
     <div class="row" style="margin-top:8px">
@@ -472,7 +472,7 @@
 
   <div class="card" id="automation">
     <h2>8. n8n automation webhook</h2>
-    <p class="muted">Configure N8N_BASE_URL and, when required by your webhook authentication, N8N_WEBHOOK_TOKEN in the local .env file.</p>
+    <p class="muted">For the deployed website, set N8N_BASE_URL and, when required by your webhook authentication, N8N_WEBHOOK_TOKEN in Render → horizon-creator-v1 → Environment. For local development only, use your local .env file. Keep webhook tokens private.</p>
     <label for="n8nPath">Webhook path</label>
     <input id="n8nPath" placeholder="horizon/build-complete">
     <label for="n8nPayload">JSON payload</label>
