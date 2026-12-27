@@ -72,6 +72,23 @@ def main() -> int:
         print("No inline application JavaScript was found.", file=sys.stderr)
         return 1
 
+    application_js = "\\n".join(parser.scripts)
+    required_session_recovery = (
+        "if(response.status === 401)",
+        "Your secure session expired or was reset after a backend restart.",
+        "horizonWorkspaceOpened=false;",
+    )
+    missing_session_recovery = [
+        marker for marker in required_session_recovery if marker not in application_js
+    ]
+    if missing_session_recovery:
+        print(
+            "Missing browser session-recovery behavior: "
+            + ", ".join(missing_session_recovery),
+            file=sys.stderr,
+        )
+        return 1
+
     output = Path(sys.argv[2])
     output.write_text("\n;\n".join(parser.scripts), encoding="utf-8")
     print(
