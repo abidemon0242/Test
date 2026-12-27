@@ -1,0 +1,27 @@
+name: Static frontend checks
+
+on:
+  push:
+    branches: [main, "feat/source-adaptation-control-centre-v1"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-html-and-javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Extract inline scripts and validate HTML controls
+        run: python scripts/check_frontend.py index.html /tmp/horizon-inline.js
+      - name: Check inline JavaScript syntax
+        run: node --check /tmp/horizon-inline.js
