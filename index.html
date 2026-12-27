@@ -1320,13 +1320,13 @@ async function loadIntegrationStatus(){
     const data = await api('/api/github/status');
     $('githubStatus').textContent = data.configured
       ? 'GitHub token detected. Changes are written to horizon/* branches and require PR review.'
-      : 'GitHub is not configured. Add GITHUB_TOKEN to the local .env file.';
+      : 'GitHub is not configured. For this deployed website, add GITHUB_TOKEN in Render → horizon-creator-v1 → Environment, then redeploy. For local development only, use the local .env file. Keep the token private.';
   }catch(error){ $('githubStatus').textContent = error.message; }
   try{
     const data = await api('/api/n8n/status');
     $('n8nStatus').textContent = data.configured
       ? 'n8n webhook base URL configured.' + (data.webhook_auth_configured ? ' Webhook authentication token configured.' : '')
-      : 'n8n is not configured. Add N8N_BASE_URL to the local .env file.';
+      : 'n8n is not configured. For this deployed website, add N8N_BASE_URL in Render → horizon-creator-v1 → Environment. For local development only, use the local .env file.';
   }catch(error){ $('n8nStatus').textContent = error.message; }
 }
 
