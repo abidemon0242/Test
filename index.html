@@ -1035,7 +1035,7 @@ function renderSourceReport(source){
   $('sourceFileMeta').textContent='Read-only · not executed';
   $('loadSourceFile').disabled=!files.length;
   $('analyseSource').disabled=false;
-  $('extractSourceComponents').disabled=!files.some(item=>item.language==='Python');
+  $('extractSourceComponents').disabled=true;
   currentAdaptationId=null;
   $('downloadSourceAdaptation').disabled=true;
   $('sourceAdaptationCode').textContent='Select a Python source file and stage an adaptation candidate.';
