@@ -1,24 +1,20 @@
 # Horizon Private Control Centre
 
-This repository now hosts the web entry point for Horizon Model Lab.
+This Vercel project serves the Horizon dashboard as a **static website**. The homepage no longer depends on the Render service being awake.
 
-## Architecture
+## Request architecture
 
-- The Vercel project is the public web origin.
-- `vercel.json` reverse-rewrites the root page and `/api/*` to the protected Horizon Creator V1 service.
-- The browser talks to a same-origin API path. Provider credentials are submitted to the backend and are never stored in this repository or browser storage.
-- The backend owns authentication, model routing, chat history, agent jobs, evaluation and quota enforcement.
+- Vercel serves `index.html`, `robots.txt`, and static assets directly.
+- Only `/api/*` is reverse-proxied to the private Horizon Creator V1 backend.
+- The browser uses a same-origin session cookie. The login overlay retries the backend while a Render Free instance wakes.
+- No model-provider inference endpoint is called by the Source Intelligence page.
 
-## Access
+## Intelligence direction
 
-The workspace requires the private Horizon access password. Keep provider keys and the storage encryption secret out of GitHub. The backend uses HTTPS-only, HttpOnly, SameSite session cookies and a configured Vercel-origin allowlist.
+Horizon is being built around inspectable open-source implementations and locally loaded pretrained weights. Source repositories, model code, model weights, tokenizers, datasets and runtime dependencies are distinct assets and are tracked separately.
 
-## Free-first behaviour
+The selected Odysseus source is AGPL-3.0-or-later. Any actual adapted code must retain required notices and satisfy the licence's source-availability terms for network users. Model weight rights are reviewed against the exact release's model card/weight licence.
 
-The model comparison workspace only offers live provider catalogue entries that are explicitly marked free or have explicit zero input and output pricing. Unknown and paid prices are rejected. The backend's quota ledger remains active.
+## Hosting note
 
-The site does not train model weights in this first version. It compares independent model outputs and records evaluation evidence.
-
-## Operational limitation
-
-The connected Render service currently uses its free service tier. Its local SQLite database and workspace are not guaranteed to survive service replacement, redeployment, or ephemeral filesystem reset. Do not treat this deployment as durable long-term storage for irreplaceable personal data until persistent storage is connected and verified.
+Render Free Web Services sleep after 15 minutes without inbound traffic. The first API request can take around one minute to wake. The static Vercel homepage remains available during this period. Render Free storage is ephemeral, so persistent credentials, history, checkpoints and model weights still require durable storage before being treated as safe long-term data.
