@@ -180,9 +180,8 @@
   .source-history-item span{min-width:0;overflow-wrap:anywhere}
   @media(max-width:680px){.source-input-grid,.source-detail-grid{grid-template-columns:1fr}.source-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.source-actions button{flex:1 1 100%}}
 
-  #horizonWorkspace{display:none}
   #providers,#catalog,#routing,#strategy,#telemetry,#automation{display:none!important}
-  .login-gate{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 18% 10%,rgba(36,109,202,.25),transparent 38%),linear-gradient(145deg,#070b13,#091322 60%,#080e19)}
+  .login-gate{position:fixed;inset:0;z-index:10000;min-height:100vh;display:grid;place-items:center;padding:22px;overflow-y:auto;background:rgba(3,8,15,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
   .login-card{width:min(440px,100%);padding:30px;border:1px solid rgba(121,168,223,.24);border-radius:22px;background:rgba(12,22,38,.94);box-shadow:0 25px 80px rgba(0,0,0,.36)}
   .login-mark{color:#f2f7ff;font-size:15px;font-weight:850;letter-spacing:.18em}
   .login-mark span{display:block;color:#82a0c2;font-size:9px;letter-spacing:.16em;margin-top:4px}
@@ -210,11 +209,11 @@
       <input id="horizonPassword" type="password" autocomplete="current-password" maxlength="256" required>
       <button id="horizonLoginButton" type="submit">Unlock workspace</button>
     </form>
-    <div id="horizonLoginMessage" role="status">Checking secure session…</div>
-    <button id="horizonRetryButton" class="ghost" type="button">Retry backend connection</button>
+    <div id="horizonLoginMessage" role="status" aria-live="polite">Horizon interface loaded. Checking your session in the background. You can sign in now.</div>
+    <button id="horizonRetryButton" class="ghost" type="button">Wake / retry backend</button>
   </main>
 </div>
-<div class="wrap" id="horizonWorkspace">
+<div class="wrap" id="horizonWorkspace" inert aria-hidden="true">
   <header class="hero-bar">
     <a class="brand-mark" href="#top" aria-label="Horizon Control Centre">
       <span class="brand-orbit"><i></i><i></i><i></i></span>
@@ -1253,49 +1252,118 @@ $('triggerN8n').addEventListener('click', async () => {
 });
 
 
+let horizonLoginInProgress = false;
+let horizonSessionProbeController = null;
+let horizonWorkspaceOpened = false;
+
 function showHorizonLogin(message){
-  $('horizonWorkspace').style.display='none';
+  $('horizonWorkspace').setAttribute('inert','');
+  $('horizonWorkspace').setAttribute('aria-hidden','true');
   $('loginGate').style.display='grid';
-  $('horizonLoginMessage').textContent=message||'Sign in to continue.';
+  if(message)$('horizonLoginMessage').textContent=message;
 }
-async function verifyHorizonSession(){
-  $('horizonLoginMessage').textContent='Checking secure session…';
+function openHorizonWorkspace(){
+  if(horizonWorkspaceOpened)return;
+  horizonWorkspaceOpened=true;
+  $('loginGate').style.display='none';
+  $('horizonWorkspace').removeAttribute('inert');
+  $('horizonWorkspace').removeAttribute('aria-hidden');
+  $('horizonWorkspace').style.display='grid';
+  // Reveal the app first; API status panels load independently.
+  void loadCoreHealth();
+  void loadLocalModelStatus();
+  void loadIntegrationStatus();
+  void init();
+  void loadSourceHistory();
+}
+async function verifyHorizonSession(options={}){
+  if(horizonLoginInProgress)return;
+  const controller=new AbortController();
+  horizonSessionProbeController=controller;
+  const timeout=setTimeout(()=>controller.abort(),90000);
+  if(!options.background)$('horizonLoginMessage').textContent='Checking the secure session. The free backend may be waking…';
   $('horizonRetryButton').disabled=true;
   try{
-    const response=await fetch('/api/auth/status',{credentials:'same-origin',cache:'no-store'});
+    const response=await fetch('/api/auth/status',{
+      credentials:'same-origin',cache:'no-store',signal:controller.signal
+    });
     const status=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(status.error||'Backend unavailable ('+response.status+')');
-    if(!status.authenticated){showHorizonLogin('Enter your private Control Centre password.');return;}
-    $('loginGate').style.display='none';
-    $('horizonWorkspace').style.display='grid';
-    loadCoreHealth();
-    loadLocalModelStatus();
-    loadIntegrationStatus();
-    await init();
-    await loadSourceHistory();
+    if(!response.ok)throw new Error(status.error||'Backend returned HTTP '+response.status);
+    if(status.authenticated){
+      openHorizonWorkspace();
+    }else if(!horizonLoginInProgress){
+      showHorizonLogin('Backend connected. Enter your Control Centre password to unlock Horizon.');
+    }
   }catch(error){
-    showHorizonLogin('Horizon backend is unavailable or waking: '+error.message);
-  }finally{$('horizonRetryButton').disabled=false;}
+    if(!horizonLoginInProgress){
+      const timedOut=error.name==='AbortError';
+      showHorizonLogin(timedOut
+        ? 'The backend is taking longer to wake. You can still sign in or tap Wake / retry backend.'
+        : 'The interface is ready, but the backend is not responding yet. You can sign in or tap Wake / retry backend.');
+    }
+  }finally{
+    clearTimeout(timeout);
+    if(horizonSessionProbeController===controller)horizonSessionProbeController=null;
+    $('horizonRetryButton').disabled=false;
+  }
+}
+async function wakeHorizonBackend(){
+  if(horizonLoginInProgress)return;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),120000);
+  const button=$('horizonRetryButton');
+  button.disabled=true;
+  $('horizonLoginMessage').textContent='Waking Horizon backend. The dashboard remains available behind this sign-in screen…';
+  try{
+    const response=await fetch('/api/health',{
+      credentials:'same-origin',cache:'no-store',signal:controller.signal
+    });
+    const status=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(status.error||'Backend returned HTTP '+response.status);
+    $('horizonLoginMessage').textContent='Backend is awake. Checking your existing session…';
+    await verifyHorizonSession();
+  }catch(error){
+    $('horizonLoginMessage').textContent=error.name==='AbortError'
+      ? 'Backend wake-up timed out. Try again; the static Control Centre is still loaded.'
+      : 'Backend connection failed: '+error.message;
+  }finally{
+    clearTimeout(timeout);
+    button.disabled=false;
+  }
 }
 $('horizonLoginForm').addEventListener('submit',async event=>{
   event.preventDefault();
-  const button=$('horizonLoginButton'),message=$('horizonLoginMessage');
-  button.disabled=true;message.textContent='Verifying credentials…';
+  if(horizonLoginInProgress)return;
+  horizonLoginInProgress=true;
+  if(horizonSessionProbeController)horizonSessionProbeController.abort();
+  const button=$('horizonLoginButton');
+  const message=$('horizonLoginMessage');
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),120000);
+  button.disabled=true;
+  message.textContent='Connecting to Horizon and verifying your password. The first connection can take longer while the free backend wakes…';
   try{
     const response=await fetch('/api/auth/login',{
-      method:'POST',credentials:'same-origin',cache:'no-store',
+      method:'POST',credentials:'same-origin',cache:'no-store',signal:controller.signal,
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({password:$('horizonPassword').value})
     });
     const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||'Sign-in failed ('+response.status+')');
+    if(!response.ok)throw new Error(result.error||'Sign-in failed (HTTP '+response.status+')');
     $('horizonPassword').value='';
-    await verifyHorizonSession();
+    openHorizonWorkspace();
   }catch(error){
-    $('horizonPassword').value='';message.textContent=error.message;
-  }finally{button.disabled=false;}
+    $('horizonPassword').value='';
+    message.textContent=error.name==='AbortError'
+      ? 'Sign-in timed out while connecting to the backend. Tap Wake / retry backend, then sign in again.'
+      : error.message;
+  }finally{
+    clearTimeout(timeout);
+    horizonLoginInProgress=false;
+    button.disabled=false;
+  }
 });
-$('horizonRetryButton').addEventListener('click',verifyHorizonSession);
+$('horizonRetryButton').addEventListener('click',wakeHorizonBackend);
 $('horizonLogout').addEventListener('click',async()=>{
   try{
     await fetch('/api/auth/logout',{
@@ -1304,7 +1372,8 @@ $('horizonLogout').addEventListener('click',async()=>{
     });
   }finally{showHorizonLogin('You have signed out.');}
 });
-verifyHorizonSession();
+showHorizonLogin('Horizon interface loaded. Checking your session in the background. You can sign in now.');
+setTimeout(()=>{ if(!horizonLoginInProgress) void verifyHorizonSession({background:true}); },900);
 
 </script>
 </body>
