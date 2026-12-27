@@ -361,6 +361,22 @@
       <div class="source-subhead"><strong>Source reader</strong><span id="sourceFileMeta">Read-only · not executed</span></div>
       <pre id="sourceCode" class="source-code">Select an indexed source file and choose “Read selected file”.</pre>
     </section>
+    <section class="source-subpanel source-adaptation-panel">
+      <div class="source-subhead"><strong>Extract and adapt source code</strong><span>Python components · licence required</span></div>
+      <p class="muted">Select one inspected Python file and one or more public classes/functions. Horizon extracts only those definitions, includes required literal constants and helper definitions, records dependencies and provenance, and preserves the upstream licence. The candidate is staged for review; it is not executed or connected to the live agent runtime.</p>
+      <label for="sourceSymbolsToExtract">Symbols to extract <span class="optional-label">comma-separated · blank selects public definitions</span></label>
+      <input id="sourceSymbolsToExtract" type="text" placeholder="e.g. AgentLoop, run_task" autocomplete="off">
+      <label for="sourceTargetModule">Suggested Horizon integration module</label>
+      <input id="sourceTargetModule" type="text" value="app.adapted_components" autocomplete="off">
+      <div class="row source-actions">
+        <button id="extractSourceComponents" disabled>Extract & stage adaptation</button>
+        <button id="downloadSourceAdaptation" class="ghost" disabled>Download bundle</button>
+      </div>
+      <div id="sourceAdaptationStatus" class="statusline">Choose a Python file above to prepare an adaptation candidate. Unknown or missing licences block extraction.</div>
+      <pre id="sourceAdaptationCode" class="source-code">No adaptation candidate staged yet.</pre>
+      <div class="source-subhead"><strong>Staged adaptation history</strong><span>Not runtime-integrated</span></div>
+      <div id="sourceAdaptationHistory" class="source-history">No adaptation candidates staged for this repository.</div>
+    </section>
     <section class="source-subpanel source-analysis-panel">
       <div class="source-subhead"><strong>Horizon local-model analysis</strong><span>Requires Horizon pretrained weights</span></div>
       <p class="muted">When the Horizon GPU worker and pretrained weights are ready, Horizon's own model can study indexed source code, identify evidence-backed strengths and weaknesses, compare capabilities with Horizon, and propose independently designed improvements. No provider inference API is used and no model weights are changed.</p>
@@ -986,6 +1002,7 @@ $('testConnection').addEventListener('click', async () => {
 
 let currentSourceId = null;
 let currentSourceReport = null;
+let currentAdaptationId = null;
 
 function renderSourceReport(source){
   currentSourceId=source.source_id;
@@ -1018,7 +1035,13 @@ function renderSourceReport(source){
   $('sourceFileMeta').textContent='Read-only · not executed';
   $('loadSourceFile').disabled=!files.length;
   $('analyseSource').disabled=false;
+  $('extractSourceComponents').disabled=true;
+  currentAdaptationId=null;
+  $('downloadSourceAdaptation').disabled=true;
+  $('sourceAdaptationCode').textContent='Select a Python source file and stage an adaptation candidate.';
+  $('sourceAdaptationStatus').textContent='The selected source is indexed. Extraction requires a recognised licence and Python definitions.';
   loadSourceAnalysis(source.source_id);
+  loadSourceAdaptations(source.source_id);
 }
 async function loadSourceAnalysis(sourceId){
   try{
@@ -1083,6 +1106,79 @@ async function readSelectedSourceFile(){
   }catch(error){$('sourceSymbols').textContent=error.message;}
   finally{$('loadSourceFile').disabled=false;}
 }
+async function loadSourceAdaptations(sourceId){
+  try{
+    const result=await api('/api/sources/'+encodeURIComponent(sourceId)+'/adaptations');
+    const items=result.adaptations||[];
+    if(!items.length){$('sourceAdaptationHistory').textContent='No adaptation candidates staged for this repository.';return;}
+    $('sourceAdaptationHistory').innerHTML=items.map(item=>
+      '<button type="button" class="source-history-item" data-adaptation-id="'+escapeHTML(item.adaptation_id)+'">'+
+      '<span><b>'+escapeHTML((item.symbols||[]).join(', '))+'</b><small> · '+escapeHTML(item.source_path)+' · '+escapeHTML(item.license_id)+'</small></span>'+
+      '<small>'+escapeHTML(item.status)+'</small></button>'
+    ).join('');
+  }catch(error){$('sourceAdaptationHistory').textContent='Adaptation history unavailable: '+error.message;}
+}
+async function extractSelectedSourceComponents(){
+  const path=$('sourceFiles').value;
+  if(!currentSourceId||!path){$('sourceAdaptationStatus').textContent='Inspect a repository and select a source file first.';return;}
+  const symbolsText=$('sourceSymbolsToExtract').value.trim();
+  const symbols=symbolsText?symbolsText.split(',').map(item=>item.trim()).filter(Boolean):null;
+  const target_module=$('sourceTargetModule').value.trim()||'app.adapted_components';
+  $('extractSourceComponents').disabled=true;
+  $('sourceAdaptationStatus').textContent='Extracting selected definitions, dependency references and licence provenance. No upstream code is being executed.';
+  $('sourceAdaptationCode').textContent='Preparing a bounded adaptation candidate…';
+  try{
+    const result=await api('/api/sources/'+encodeURIComponent(currentSourceId)+'/extract',{
+      method:'POST',body:JSON.stringify({path,symbols,target_module})
+    });
+    const item=result.adaptation;
+    currentAdaptationId=item.adaptation_id;
+    const detail=await api('/api/sources/'+encodeURIComponent(currentSourceId)+'/adaptations/'+encodeURIComponent(currentAdaptationId));
+    const full=detail.adaptation;
+    $('sourceAdaptationCode').textContent=full.candidate_code||'Candidate code was not returned.';
+    $('sourceAdaptationStatus').textContent=
+      'Staged · '+item.license_id+' ('+item.license_class+') · symbols: '+(item.symbols||[]).join(', ')+
+      ' · auto-included: '+((item.auto_included_symbols||[]).join(', ')||'none')+
+      ' · dependencies: '+((item.external_dependencies||[]).join(', ')||'none detected')+
+      ' · unresolved names: '+((item.unresolved_names||[]).join(', ')||'none detected')+
+      ' · not imported, executed or deployed.';
+    $('downloadSourceAdaptation').disabled=false;
+    await loadSourceAdaptations(currentSourceId);
+  }catch(error){
+    $('sourceAdaptationStatus').textContent='Adaptation not staged: '+error.message;
+    $('sourceAdaptationCode').textContent='No candidate was created. Resolve the reported issue and retry.';
+    $('downloadSourceAdaptation').disabled=true;
+  }finally{
+    const file=(currentSourceReport?.files||[]).find(item=>item.path===$('sourceFiles').value);
+    $('extractSourceComponents').disabled=!file||file.language!=='Python';
+  }
+}
+$('extractSourceComponents').addEventListener('click',extractSelectedSourceComponents);
+$('sourceAdaptationHistory').addEventListener('click',async event=>{
+  const button=event.target.closest('[data-adaptation-id]');
+  if(!button||!currentSourceId)return;
+  try{
+    const id=button.dataset.adaptationId;
+    const result=await api('/api/sources/'+encodeURIComponent(currentSourceId)+'/adaptations/'+encodeURIComponent(id));
+    const item=result.adaptation;
+    if(!item)throw new Error('Saved adaptation was not found.');
+    currentAdaptationId=id;
+    $('sourceAdaptationCode').textContent=item.candidate_code||'Candidate code unavailable.';
+    $('sourceAdaptationStatus').textContent=
+      'Loaded saved candidate · '+item.license_id+' ('+item.license_class+') · symbols: '+(item.symbols||[]).join(', ')+
+      ' · dependencies: '+((item.external_dependencies||[]).join(', ')||'none detected')+
+      ' · unresolved names: '+((item.unresolved_names||[]).join(', ')||'none detected')+
+      ' · staged only; not executed or integrated.';
+    $('downloadSourceAdaptation').disabled=false;
+  }catch(error){$('sourceAdaptationStatus').textContent='Could not load saved candidate: '+error.message;}
+});
+$('downloadSourceAdaptation').addEventListener('click',()=>{
+  if(!currentAdaptationId)return;
+  const link=document.createElement('a');
+  link.href='/api/source-adaptations/bundle.zip?id='+encodeURIComponent(currentAdaptationId);
+  link.download='horizon-adaptation-'+currentAdaptationId+'.zip';
+  document.body.appendChild(link);link.click();link.remove();
+});
 async function loadSourceHistory(){
   try{
     const result=await api('/api/sources');
@@ -1112,6 +1208,17 @@ $('sourceFiles').addEventListener('change',()=>{
     ? 'Symbols: '+(file.symbols||[]).map(item=>item.kind+' '+item.name+' (line '+item.line+')').join(' · ')+
       '\nImports: '+(file.imports||[]).join(', ')
     : 'Select a source file to inspect its extracted symbols and imports.';
+});
+
+$('sourceFiles').addEventListener('change',()=>{
+  const file=(currentSourceReport?.files||[]).find(item=>item.path===$('sourceFiles').value);
+  $('extractSourceComponents').disabled=!file||file.language!=='Python';
+  currentAdaptationId=null;
+  $('downloadSourceAdaptation').disabled=true;
+  $('sourceAdaptationCode').textContent='Select “Extract & stage adaptation” to prepare this file.';
+  $('sourceAdaptationStatus').textContent=file&&file.language==='Python'
+    ? 'Python file selected. Extraction will preserve licence and provenance.'
+    : 'Select a Python source file to stage an adaptation.';
 });
 
 async function loadLocalModelStatus(){
