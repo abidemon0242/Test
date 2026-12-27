@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Horizon · Private Intelligence Control Centre</title>
 <style>
   :root{
@@ -123,69 +124,88 @@
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
-  .wrap>.card#providers,.wrap>.card#catalog,.wrap>.card#routing,.wrap>.card#strategy,.wrap>.card#telemetry{display:none!important}
-  .wrap>.card#sourceLab,.wrap>.card#localModel{grid-column:1/-1}
-  .source-card,.local-model-card{background:linear-gradient(145deg,rgba(10,30,48,.98),rgba(12,22,38,.98))!important;border-color:rgba(94,175,224,.30)!important}
-  .source-status-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-  .source-state{font-size:9px;letter-spacing:.12em;color:#64e2c2;border:1px solid rgba(100,226,194,.25);border-radius:99px;padding:6px 9px}
-  .source-state i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#64e2c2;margin-right:6px}
-  .source-state.pending{color:#f4c66f;border-color:rgba(244,198,111,.25)}
-  .source-state.pending i{background:#f4c66f}
-  .source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}
-  .source-item{border:1px solid rgba(114,167,210,.20);border-radius:13px;padding:14px;background:rgba(3,12,23,.58);min-width:0}
-  .source-number{color:#77c9ff;font-size:9px;letter-spacing:.13em;font-weight:800}
-  .source-item h3{font-size:15px;color:#f0f6ff;margin:7px 0}
-  .source-item p{font-size:12px;line-height:1.65;color:#9eb1ca;min-height:62px}
-  .source-tags{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
-  .source-tags span{font-size:9px;color:#b8cce4;border:1px solid rgba(117,158,200,.21);border-radius:99px;padding:4px 7px}
-  .source-item a{font-size:11px;color:#7ecfff;text-decoration:none;font-weight:700}
-  .source-pipeline{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:13px;border:1px solid rgba(114,167,210,.18);border-radius:12px;background:rgba(7,18,31,.7);margin:14px 0}
-  .source-pipeline div{display:grid;gap:3px;min-width:0}
-  .source-pipeline b{font-size:10px;color:#d9eaff}.source-pipeline small{font-size:9px;color:#7f96b3}
-  .source-pipeline>span{color:#5ca9dd}
-  .runtime-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
-  .runtime-grid>div{padding:12px;border:1px solid rgba(114,167,210,.19);border-radius:11px;background:rgba(3,12,23,.57);display:grid;gap:5px}
-  .runtime-label{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#8298b4}
-  .runtime-grid strong{font-size:11px;color:#cfe2f8;overflow-wrap:anywhere}
-  .runtime-grid strong.runtime-warn{color:#f0c36c}
-  .runtime-note{border-left:2px solid #5ca9dd;padding:10px 12px;background:rgba(38,104,153,.13);color:#a9bfd9;font-size:12px;line-height:1.6}
-  #horizonAuthGate[hidden]{display:none!important}
-  #horizonAuthGate{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 15%,rgba(30,91,153,.3),transparent 42%),#050a12}
-  .auth-panel{width:min(440px,100%);padding:26px;border:1px solid rgba(104,168,218,.27);border-radius:20px;background:linear-gradient(150deg,#12223a,#0c1729);box-shadow:0 25px 90px #0009}
-  .auth-mark{display:flex;align-items:center;gap:10px;color:#eaf5ff;font-size:14px;font-weight:800;letter-spacing:.18em}
-  .auth-orbit{width:30px;height:30px;border:1px solid #62c6f8;border-radius:50%;box-shadow:0 0 22px #3a9bdb66}
-  .auth-panel h1{font-size:25px;margin:20px 0 6px;color:#eef7ff}
-  .auth-panel p{font-size:13px;line-height:1.6;color:#9cb1ce}
-  .auth-panel label{display:block;margin:20px 0 7px;color:#c5d6eb;font-size:12px}
-  .auth-panel input{width:100%;min-height:48px;background:#07111f;border:1px solid #365170;border-radius:10px;color:#fff;padding:12px;font:inherit}
-  .auth-panel button{width:100%;margin-top:12px}
-  .auth-message{min-height:36px;margin-top:12px;color:#a9bfd8;font-size:12px;line-height:1.5}
-  .auth-message.error{color:#ff9ba7}
-  .auth-retry{display:none!important}.auth-retry.visible{display:block!important}
-  #horizonLogout{position:fixed;right:18px;top:16px;z-index:99990;background:rgba(17,34,56,.94);color:#e7f4ff;border:1px solid rgba(116,168,208,.28);padding:8px 12px;border-radius:9px;font-size:11px}
-  @media(max-width:700px){.source-grid{grid-template-columns:1fr}.source-pipeline{overflow-x:auto;justify-content:flex-start}.source-pipeline>div{min-width:100px}.runtime-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .optional-label{display:inline-block;margin-left:8px;color:#7d91ad;font-size:8px;letter-spacing:.09em;font-weight:700}
+  .source-card{grid-column:1/-1!important;border-color:rgba(75,189,223,.35)!important;background:linear-gradient(130deg,rgba(13,32,52,.98),rgba(14,26,45,.97))!important}
+  .source-card .panel-kicker{margin-bottom:7px}
+  .source-input-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(120px,1fr);gap:10px}
+  .source-input-grid>div{min-width:0}
+  .source-input-grid input{width:100%}
+  .source-actions{margin:12px 0}
+  .source-report{margin:12px 0}
+  .source-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .source-stat{padding:11px;border:1px solid rgba(111,164,212,.2);border-radius:11px;background:rgba(4,13,25,.5);min-width:0}
+  .source-stat small{display:block;color:#879fbc;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+  .source-stat strong{display:block;color:#e4f2ff;font-size:13px;overflow-wrap:anywhere;margin-top:4px}
+  .source-license{padding:10px 12px;margin-top:9px;border-radius:10px;background:rgba(4,13,25,.5);border:1px solid rgba(111,164,212,.18);font-size:11px;color:#b7cbe3}
+  .source-license.warning{border-color:rgba(245,196,108,.42);color:#f0d39a}
+  .source-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .source-subpanel{min-width:0;border:1px solid rgba(111,164,212,.19);border-radius:12px;padding:12px;background:rgba(4,12,23,.48)}
+  .source-subhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:#dcecff;font-size:11px}
+  .source-subhead span{color:#7f95b1;font-size:9px}
+  .source-capabilities{display:grid;gap:8px}
+  .source-capability{border:1px solid rgba(111,164,212,.16);border-radius:9px;padding:10px;background:rgba(12,24,40,.6)}
+  .source-capability strong{display:block;color:#dff0ff;font-size:11px}
+  .source-capability small{display:block;color:#8ea6c3;font-size:9px;margin-top:5px;overflow-wrap:anywhere}
+  .source-capability .match-tag{color:#75d9bd}
+  .source-symbols{margin-top:9px;color:#8fa5c1;font-size:10px;max-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  .source-code-panel{margin-top:10px}
+  .source-code{max-height:520px;min-height:180px;overflow:auto;margin:0;padding:13px;background:#050b14;border:1px solid rgba(111,164,212,.15);border-radius:9px;color:#d5e5f8;font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:4}
+  .source-history{display:grid;gap:7px;max-height:230px;overflow:auto}
+  .source-history-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:rgba(9,20,34,.65);border:1px solid rgba(111,164,212,.16);box-shadow:none;color:#bfd8f0}
+  .source-history-item small{font-size:9px;color:#8fa5c1}
+  .source-history-item span{min-width:0;overflow-wrap:anywhere}
+  @media(max-width:680px){.source-input-grid,.source-detail-grid{grid-template-columns:1fr}.source-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.source-actions button{flex:1 1 100%}}
+
+
+  .wrap{display:none}
+  .login-gate{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 18% 10%,rgba(36,109,202,.25),transparent 38%),linear-gradient(145deg,#070b13,#091322 60%,#080e19)}
+  .login-card{width:min(440px,100%);padding:30px;border:1px solid rgba(121,168,223,.24);border-radius:22px;background:rgba(12,22,38,.94);box-shadow:0 25px 80px rgba(0,0,0,.36)}
+  .login-mark{color:#f2f7ff;font-size:15px;font-weight:850;letter-spacing:.18em}
+  .login-mark span{display:block;color:#82a0c2;font-size:9px;letter-spacing:.16em;margin-top:4px}
+  .login-eyebrow{margin:28px 0 6px;color:#78c8fb;font-size:10px;letter-spacing:.18em;font-weight:750}
+  .login-card h1{font-size:32px;letter-spacing:-.04em;margin:0 0 6px;color:#f1f6ff}
+  .login-card p{color:#9fb3ce;font-size:13px}
+  .login-card label{display:block;margin-top:22px}
+  .login-card input{width:100%;margin:6px 0 12px}
+  .login-card button[type=submit],.login-card .ghost{width:100%;margin-top:8px}
+  #horizonLoginMessage{min-height:24px;margin-top:12px;color:#93a9c5;font-size:11px}
+  .header-actions{display:flex;align-items:center;gap:8px}
+  @media(max-width:680px){.login-card{padding:23px;border-radius:18px}.header-actions{width:100%;justify-content:space-between}}
 
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="loginGate" class="login-gate">
+  <main class="login-card">
+    <div class="login-mark">HORIZON <span>PRIVATE SYSTEM</span></div>
+    <p class="login-eyebrow">SECURE ADMIN ACCESS</p>
+    <h1>Welcome back.</h1>
+    <p>Sign in to your private Horizon Model Lab workspace.</p>
+    <form id="horizonLoginForm"><label for="horizonPassword">Control Centre password</label>
+      <input id="horizonPassword" type="password" autocomplete="current-password" maxlength="256" required>
+      <button id="horizonLoginButton" type="submit">Unlock workspace</button></form>
+    <div id="horizonLoginMessage" role="status">Checking secure session…</div>
+    <button id="horizonRetryButton" class="ghost" type="button">Retry backend connection</button>
+  </main>
+</div>
+<div class="wrap" id="horizonWorkspace">
   <header class="hero-bar">
     <a class="brand-mark" href="#top" aria-label="Horizon Control Centre">
       <span class="brand-orbit"><i></i><i></i><i></i></span>
       <span><b>HORIZON</b><small>PRIVATE INTELLIGENCE SYSTEM</small></span>
     </a>
     <nav class="main-nav" aria-label="Control centre sections">
-      <a href="#sourceLab">Source code</a><a href="#localModel">Model runtime</a>
-      <a href="#sourceLab">Intelligence lab</a><a href="#workspace">Live testing</a>
+      <a href="#providers">Providers</a><a href="#routing">Routing</a>
+      <a href="#sourceLearning">Source Learning</a><a href="#workspace">Live testing</a>
       <a href="#agents">Agent engine</a><a href="#integrations">Integrations</a>
     </nav>
-    <span class="secure-tag"><i></i> PRIVATE · FREE-FIRST</span>
+    <div class="header-actions"><span class="secure-tag"><i></i> PRIVATE · FREE-FIRST</span><button id="horizonLogout" class="ghost" type="button">Sign out</button></div>
   </header>
   <section class="intro-row" id="top">
     <div>
       <p class="eyebrow">HORIZON MODEL LAB <span> / </span> CONTROL PLANE</p>
-      <h1>Control the intelligence.<br><em>Measure every capability.</em></h1>
-      <p class="sub">A unified workspace for source-code study, pretrained weights, local inference, agent control and evidence-based live testing.</p>
+      <h1>Study the source.<br><em>Build independent intelligence.</em></h1>
+      <p class="sub">A source-first intelligence workspace for open-source architecture research, independent capability development and autonomous project verification.</p>
     </div>
     <div class="intro-aside">
       <span class="orb-large"><i></i><i></i><i></i></span>
@@ -195,16 +215,16 @@
   <div class="statusline" id="coreStatus">Checking Horizon Core…</div>
 
   <div class="banner" id="mockBanner">
-    Local mode: API keys are stored only in encrypted local credential storage. This page never displays stored keys.
+    Private hosted mode: saved credentials are encrypted by Horizon. This page never receives stored keys.
   </div>
 
   <div class="card" id="providers">
-    <h2>1. Connect a provider</h2>
+    <h2>External model API adapters <span class="optional-label">OPTIONAL · NOT USED BY SOURCE LEARNING</span></h2>
     <label for="provider">Provider</label>
     <select id="provider"></select>
     <label for="accountLabel">Account label</label>
     <input id="accountLabel" type="text" placeholder="e.g. primary, backup, work">
-    <label for="key">API key (encrypted local storage; never shown again)</label>
+    <label for="key">Optional external provider API key (encrypted storage; not used by Source Learning)</label>
     <input id="key" type="password" placeholder="paste key" autocomplete="off">
     <label style="display:flex;gap:8px;align-items:center">
       <input id="defaultAccount" type="checkbox" checked style="width:auto;min-height:0">
@@ -269,73 +289,46 @@
     <h2>Router decision (last)</h2>
     <div id="routerOut" class="muted">No route yet.</div>
   </div>
-  <div class="card source-card" id="sourceLab">
-    <div class="panel-kicker">01 / OPEN-SOURCE INTELLIGENCE · SOURCE-FIRST</div>
-    <h2>Horizon Source Intelligence</h2>
-    <p class="muted">Horizon studies real implementation code, runtime architecture, model configurations and documented failure modes. The core intelligence path is designed for locally loaded pretrained weights, not third-party model inference APIs.</p>
-    <div class="source-status-row">
-      <span class="source-state"><i></i> SOURCE REVIEW TRACK</span>
-      <span class="source-state pending"><i></i> LOCAL MODEL ENGINE NOT ATTACHED</span>
+  <div class="card source-card" id="sourceLearning">
+    <div class="panel-kicker">01 / SOURCE INTELLIGENCE · CODE FIRST · NO MODEL-PROVIDER APIS</div>
+    <h2>Horizon Source Learning Engine</h2>
+    <p class="muted">Inspect public open-source AI and agent repositories, index their real source files, extract architecture and capability signals, and compare those capabilities with Horizon's existing modules. No external model is called, no source code is executed, and no model weights are changed.</p>
+    <div class="source-input-grid">
+      <div><label for="sourceRepo">Public GitHub repository</label><input id="sourceRepo" value="https://github.com/odysseus-dev/odysseus" autocomplete="off"></div>
+      <div><label for="sourceBranch">Branch / ref</label><input id="sourceBranch" value="dev" autocomplete="off"></div>
     </div>
-    <div class="source-grid">
-      <article class="source-item">
-        <div class="source-number">SOURCE 01 · AGENT ENGINE</div>
-        <h3>Odysseus</h3>
-        <p>Agent loop, tool-effect classification, exact-action approvals, completion evidence, context handling and process identity.</p>
-        <div class="source-tags"><span>AGPL-3.0-or-later</span><span>Python</span><span>Agent runtime</span></div>
-        <a href="https://github.com/odysseus-dev/odysseus/tree/dev/src" target="_blank" rel="noopener noreferrer">Inspect upstream source ↗</a>
-      </article>
-      <article class="source-item">
-        <div class="source-number">SOURCE 02 · PRETRAINED MODEL</div>
-        <h3>Qwen4</h3>
-        <p>Inspect the official model implementation, model configuration, tokenizer, inference requirements and each weight release's own licence.</p>
-        <div class="source-tags"><span>Open weights</span><span>Model code</span><span>License check per release</span></div>
-        <a href="https://github.com/QwenLM/Qwen4" target="_blank" rel="noopener noreferrer">Inspect official model code ↗</a>
-      </article>
-      <article class="source-item">
-        <div class="source-number">SOURCE 03 · INFERENCE RUNTIME</div>
-        <h3>llama.cpp</h3>
-        <p>Study quantized-weight loading, memory mapping, CPU/GPU offload, context management and direct local inference.</p>
-        <div class="source-tags"><span>MIT</span><span>C++</span><span>GGUF runtime</span></div>
-        <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">Inspect runtime source ↗</a>
-      </article>
-      <article class="source-item">
-        <div class="source-number">SOURCE 04 · GPU INFERENCE</div>
-        <h3>vLLM</h3>
-        <p>Study continuous batching, paged attention, memory scheduling and GPU serving. Use implementation components only where they fit Horizon's runtime.</p>
-        <div class="source-tags"><span>Apache-2.0</span><span>Python/CUDA</span><span>GPU runtime</span></div>
-        <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer">Inspect runtime source ↗</a>
-      </article>
+    <div class="row source-actions">
+      <button id="scanSource">Inspect source repository</button>
+      <button id="loadSourceHistory" class="ghost">Refresh source library</button>
+      <button id="loadSourceFile" class="ghost" disabled>Read selected file</button>
     </div>
-    <div class="source-pipeline">
-      <div><b>01 · Read</b><small>Repository + exact commit</small></div>
-      <span>→</span>
-      <div><b>02 · Map</b><small>Dependencies + interfaces</small></div>
-      <span>→</span>
-      <div><b>03 · Evaluate</b><small>Tests + failure cases</small></div>
-      <span>→</span>
-      <div><b>04 · Adapt</b><small>Horizon-native modules</small></div>
-      <span>→</span>
-      <div><b>05 · Verify</b><small>Regression + benchmark</small></div>
+    <div id="sourceStatus" class="statusline">Ready · default source is Odysseus (dev). You can enter another public GitHub repository.</div>
+    <div id="sourceReport" class="source-report">
+      <div class="empty-state">No source repository inspected in this session. Start with Odysseus or enter another public AI/agent project.</div>
     </div>
-    <p class="fineprint">Source code, model weights, tokenizer, training data and dependencies are tracked as separate assets. Odysseus is AGPL-3.0-or-later; adapted AGPL components require their licence notices and corresponding-source compliance. Model-weight terms are checked per exact release, not inferred from repository popularity.</p>
-  </div>
-  <div class="card local-model-card" id="localModel">
-    <div class="panel-kicker">02 / HORIZON NATIVE MODEL ENGINE</div>
-    <h2>Pretrained Model Runtime</h2>
-    <p class="muted">The phone is only a control device. Model weights and inference are intended to run on remote GPU compute, with persistent model storage outside temporary GPU sessions.</p>
-    <div class="runtime-grid">
-      <div><span class="runtime-label">Inference mode</span><strong>Local weights · self-hosted runtime</strong></div>
-      <div><span class="runtime-label">Remote GPU worker</span><strong class="runtime-warn">Not connected</strong></div>
-      <div><span class="runtime-label">Model weights</span><strong class="runtime-warn">No weights installed</strong></div>
-      <div><span class="runtime-label">Training</span><strong>Disabled · evaluation first</strong></div>
-      <div><span class="runtime-label">Third-party inference APIs</span><strong>Not part of the target core</strong></div>
-      <div><span class="runtime-label">Paid compute</span><strong>Disabled unless separately approved</strong></div>
+    <div class="source-detail-grid">
+      <section class="source-subpanel">
+        <div class="source-subhead"><strong>Capability map</strong><span id="sourceCapabilityCount">Not scanned</span></div>
+        <div id="sourceCapabilities" class="source-capabilities"><div class="empty-state">Capability signals will appear after inspection.</div></div>
+      </section>
+      <section class="source-subpanel">
+        <div class="source-subhead"><strong>Indexed source files</strong><span id="sourceFileCount">Not scanned</span></div>
+        <select id="sourceFiles" aria-label="Select an indexed source file"><option value="">No source files indexed</option></select>
+        <div id="sourceSymbols" class="source-symbols">Select a file to inspect its classes, functions and imports.</div>
+      </section>
     </div>
-    <div class="runtime-note">A live inference test will become available when a compatible remote GPU runtime and a verified pretrained model are installed. This panel will not send prompts to external model-provider APIs.</div>
+    <section class="source-subpanel source-code-panel">
+      <div class="source-subhead"><strong>Source reader</strong><span id="sourceFileMeta">Read-only · not executed</span></div>
+      <pre id="sourceCode" class="source-code">Select an indexed source file and choose “Read selected file”.</pre>
+    </section>
+    <section class="source-subpanel">
+      <div class="source-subhead"><strong>Previously inspected repositories</strong><span>Local source index</span></div>
+      <div id="sourceHistory" class="source-history">No repository scans stored yet.</div>
+    </section>
+    <p class="fineprint">The scanner reads public GitHub tree and raw-file endpoints only; these are source-hosting requests, not AI inference/provider APIs. Analysis is static and heuristic. It does not claim semantic understanding, automatically rewrite upstream code, or transfer pretrained model weights. License text and source provenance are retained with each record.</p>
   </div>
   <div class="card" id="workspace">
-    <h2>5. Local model live test</h2>
+    <h2>5. Horizon Chat</h2>
     <p class="muted">A persistent conversation using the selected per-chat model or automatic provider routing. Chat history stays in local SQLite storage.</p>
     <div id="chatMessages" class="chat-log" aria-live="polite"><div class="muted">Your conversation will appear here.</div></div>
     <label for="chatInput">Message</label>
@@ -349,7 +342,7 @@
   </div>
 
   <div class="card" id="agents">
-    <h2>6. Horizon agent engine</h2>
+    <h2>6. Build a project</h2>
     <label for="projectRequest">What should Horizon build?</label>
     <textarea id="projectRequest" rows="4" style="width:100%;padding:11px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--foreground);font:inherit"></textarea>
     <label for="projectHistory">Saved projects</label>
@@ -433,7 +426,7 @@ function escapeHTML(value){
 }
 
 async function api(path, options={}){
-  const response = await fetch(path, {
+  const response = await fetch(path, {\n    credentials: 'same-origin',\n    cache: 'no-store',
     ...options,
     headers: {'Content-Type':'application/json', ...(options.headers || {})}
   });
@@ -936,6 +929,108 @@ $('testConnection').addEventListener('click', async () => {
 });
 
 
+
+let currentSourceId = null;
+let currentSourceReport = null;
+
+function renderSourceReport(source){
+  currentSourceId=source.source_id;
+  currentSourceReport=source;
+  $('sourceReport').innerHTML=
+    '<div class="source-summary">'+
+      '<div class="source-stat"><small>Repository</small><strong>'+escapeHTML(source.owner+'/'+source.repo)+'</strong></div>'+
+      '<div class="source-stat"><small>Revision</small><strong>'+escapeHTML((source.commit_sha||'').slice(0,12)||source.branch)+'</strong></div>'+
+      '<div class="source-stat"><small>Source files</small><strong>'+escapeHTML(source.code_file_count)+'</strong></div>'+
+      '<div class="source-stat"><small>Symbols indexed</small><strong>'+escapeHTML(source.summary?.symbols_indexed||0)+'</strong></div>'+
+    '</div>'+
+    '<div class="source-license '+(String(source.license_id||'').startsWith('AGPL')?'warning':'')+'"><b>Detected licence:</b> '+escapeHTML(source.license_id||'not detected')+
+    ' · '+escapeHTML(source.license_path||'licence file not found')+
+    '<br><small>Detection is heuristic. The original licence text is retained in the source record for review.</small></div>';
+  const caps=source.capabilities||[];
+  $('sourceCapabilityCount').textContent=caps.length+' capability areas';
+  $('sourceCapabilities').innerHTML=caps.length?caps.map(item=>
+    '<article class="source-capability"><strong>'+escapeHTML(item.capability.replaceAll('_',' '))+'</strong>'+
+    '<small>'+escapeHTML(item.signals)+' structural signal(s) · '+(item.review==='potential_overlap'?'<span class="match-tag">Horizon already has related modules</span>':'candidate capability')+'</small>'+
+    '<small>Horizon: '+escapeHTML((item.horizon_modules||[]).join(', ')||'no mapped module')+'</small>'+
+    '<small>Evidence: '+escapeHTML((item.files||[]).slice(0,4).map(file=>file.path).join(' · '))+'</small></article>'
+  ).join(''):'<div class="empty-state">No known capability signatures found in the inspected files.</div>';
+  const files=source.files||[];
+  $('sourceFileCount').textContent=files.length+' inspected file(s)';
+  $('sourceFiles').innerHTML='<option value="">Select a source file</option>'+files.map(item=>
+    '<option value="'+escapeHTML(item.path)+'">'+escapeHTML(item.path)+' · '+escapeHTML(item.language)+'</option>'
+  ).join('');
+  $('sourceSymbols').textContent='Select a source file to inspect its extracted symbols and imports.';
+  $('sourceCode').textContent='Select an indexed source file and choose “Read selected file”.';
+  $('sourceFileMeta').textContent='Read-only · not executed';
+  $('loadSourceFile').disabled=!files.length;
+}
+async function loadSourceReport(sourceId){
+  const data=await api('/api/sources/'+encodeURIComponent(sourceId));
+  renderSourceReport(data.source);
+}
+async function scanSourceRepository(){
+  const repo=$('sourceRepo').value.trim();
+  const branch=$('sourceBranch').value.trim()||'main';
+  if(!repo){$('sourceStatus').textContent='Enter a public GitHub repository URL.';return;}
+  $('scanSource').disabled=true;
+  $('sourceStatus').textContent='Reading the public repository tree, licence notice and selected source files. No AI provider is being called…';
+  $('sourceReport').innerHTML='<div class="empty-state">Source inspection in progress. Large repositories are bounded to a selected set of high-relevance files.</div>';
+  try{
+    const result=await api('/api/sources/scan',{method:'POST',body:JSON.stringify({repo_url:repo,branch})});
+    await loadSourceReport(result.source.source_id);
+    $('sourceStatus').textContent='Inspection complete · '+result.source.owner+'/'+result.source.repo+' · '+result.source.code_file_count+' code files indexed · static source analysis only.';
+    await loadSourceHistory();
+  }catch(error){
+    $('sourceStatus').textContent='Source inspection failed: '+error.message;
+    $('sourceReport').innerHTML='<div class="empty-state">'+escapeHTML(error.message)+'</div>';
+  }finally{$('scanSource').disabled=false;}
+}
+async function readSelectedSourceFile(){
+  const path=$('sourceFiles').value;
+  if(!currentSourceId||!path){$('sourceSymbols').textContent='Select a source file first.';return;}
+  $('loadSourceFile').disabled=true;
+  try{
+    const result=await api('/api/sources/'+encodeURIComponent(currentSourceId)+'/file?path='+encodeURIComponent(path));
+    const file=result.file;
+    $('sourceCode').textContent=file.content||'';
+    $('sourceFileMeta').textContent=file.language+' · '+file.content.length+' characters · SHA '+String(file.sha||'').slice(0,12);
+    $('sourceSymbols').textContent=
+      'Symbols: '+(file.symbols||[]).map(item=>item.kind+' '+item.name+' (line '+item.line+')').join(' · ')+
+      '\nImports: '+(file.imports||[]).join(', ');
+  }catch(error){$('sourceSymbols').textContent=error.message;}
+  finally{$('loadSourceFile').disabled=false;}
+}
+async function loadSourceHistory(){
+  try{
+    const result=await api('/api/sources');
+    const records=result.sources||[];
+    if(!records.length){$('sourceHistory').textContent='No repository scans stored yet.';return;}
+    $('sourceHistory').innerHTML=records.map(item=>
+      '<button type="button" class="source-history-item" data-source-id="'+escapeHTML(item.source_id)+'">'+
+      '<span><b>'+escapeHTML(item.owner+'/'+item.repo)+'</b><small> · '+escapeHTML(item.branch)+' · '+escapeHTML(item.license_id)+'</small></span>'+
+      '<small>'+escapeHTML(item.code_file_count)+' files</small></button>'
+    ).join('');
+  }catch(error){$('sourceHistory').textContent='Source library unavailable: '+error.message;}
+}
+$('scanSource').addEventListener('click',scanSourceRepository);
+$('loadSourceHistory').addEventListener('click',loadSourceHistory);
+$('loadSourceFile').addEventListener('click',readSelectedSourceFile);
+$('sourceHistory').addEventListener('click',async event=>{
+  const button=event.target.closest('[data-source-id]');
+  if(!button)return;
+  try{
+    await loadSourceReport(button.dataset.sourceId);
+    $('sourceStatus').textContent='Loaded saved source analysis.';
+  }catch(error){$('sourceStatus').textContent=error.message;}
+});
+$('sourceFiles').addEventListener('change',()=>{
+  const file=(currentSourceReport?.files||[]).find(item=>item.path===$('sourceFiles').value);
+  $('sourceSymbols').textContent=file
+    ? 'Symbols: '+(file.symbols||[]).map(item=>item.kind+' '+item.name+' (line '+item.line+')').join(' · ')+
+      '\nImports: '+(file.imports||[]).join(', ')
+    : 'Select a source file to inspect its extracted symbols and imports.';
+});
+
 async function loadCoreHealth(){
   try{
     const result = await api('/api/health');
@@ -1046,116 +1141,44 @@ $('triggerN8n').addEventListener('click', async () => {
   }catch(error){ $('n8nStatus').textContent = error.message; }
 });
 
-window.horizonStartApp = function(){
-  if(window.__horizonAppStarted)return;
-  window.__horizonAppStarted=true;
-  loadCoreHealth();
-  loadIntegrationStatus();
-  init();
-};
-</script>
 
-<div id="horizonAuthGate">
-  <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="horizonAuthTitle">
-    <div class="auth-mark"><span class="auth-orbit"></span> HORIZON</div>
-    <h1 id="horizonAuthTitle">Private control centre</h1>
-    <p>Sign in to access your model workspace, source intelligence, live testing and agent controls.</p>
-    <form id="horizonLogin">
-      <label for="horizonPassword">Access password</label>
-      <input id="horizonPassword" type="password" autocomplete="current-password" maxlength="256" required>
-      <button id="horizonSignIn" type="submit">Sign in securely</button>
-    </form>
-    <button class="ghost auth-retry" id="horizonRetry" type="button">Retry backend connection</button>
-    <div id="horizonAuthMessage" class="auth-message" role="status" aria-live="polite">Connecting to Horizon backend…</div>
-  </section>
-</div>
-<script>
-(function(){
-  const gate=document.getElementById('horizonAuthGate');
-  const form=document.getElementById('horizonLogin');
-  const password=document.getElementById('horizonPassword');
-  const message=document.getElementById('horizonAuthMessage');
-  const signIn=document.getElementById('horizonSignIn');
-  const retry=document.getElementById('horizonRetry');
-  let wakeTimer=null;
-  let attempts=0;
-  let authenticated=false;
-  function say(text,error=false){
-    message.textContent=text;
-    message.classList.toggle('error',Boolean(error));
-  }
-  function enterWorkspace(){
-    if(authenticated)return;
-    authenticated=true;
-    gate.hidden=true;
-    const logout=document.createElement('button');
-    logout.id='horizonLogout';
-    logout.type='button';
-    logout.textContent='Log out';
-    logout.addEventListener('click',async()=>{
-      try{await fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',cache:'no-store'});}
-      finally{location.reload();}
-    });
-    document.body.appendChild(logout);
-    if(typeof window.horizonStartApp==='function')window.horizonStartApp();
-  }
-  async function checkSession(){
-    try{
-      const response=await fetch('/api/auth/status',{method:'GET',cache:'no-store',credentials:'same-origin'});
-      if(!response.ok)throw new Error('Backend returned HTTP '+response.status);
-      const data=await response.json();
-      attempts=0;
-      retry.classList.remove('visible');
-      if(data.authenticated){enterWorkspace();return true;}
-      signIn.disabled=false;
-      password.disabled=false;
-      say('Private access required. Enter your Horizon password.');
-      return false;
-    }catch(error){
-      attempts++;
-      signIn.disabled=true;
-      password.disabled=true;
-      retry.classList.add('visible');
-      say('Horizon backend is waking up or temporarily unavailable. The website itself is online. Reconnecting automatically…');
-      return false;
-    }
-  }
-  async function poll(){
-    if(authenticated)return;
-    const ready=await checkSession();
-    if(!ready&&!wakeTimer)wakeTimer=setInterval(async()=>{
-      if(authenticated){clearInterval(wakeTimer);wakeTimer=null;return;}
-      await checkSession();
-    },8000);
-  }
-  retry.addEventListener('click',async()=>{
-    retry.disabled=true;
-    await checkSession();
-    retry.disabled=false;
-  });
-  form.addEventListener('submit',async(event)=>{
-    event.preventDefault();
-    signIn.disabled=true;
-    say('Checking your private session…');
-    try{
-      const response=await fetch('/api/auth/login',{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({password:password.value}),cache:'no-store',credentials:'same-origin'
-      });
-      const data=await response.json().catch(()=>({}));
-      if(!response.ok)throw new Error(data.error||'Sign-in failed (HTTP '+response.status+')');
-      password.value='';
-      const check=await checkSession();
-      if(!check)throw new Error('The session cookie was not confirmed. Retry sign-in.');
-    }catch(error){
-      password.value='';
-      say(error.message||'Sign-in failed.',true);
-      signIn.disabled=false;
-    }
-  });
-  poll();
-})();
-</script>
+function showHorizonLogin(message){
+  $('horizonWorkspace').style.display='none';
+  $('loginGate').style.display='grid';
+  $('horizonLoginMessage').textContent=message||'Sign in to continue.';
+}
+async function verifyHorizonSession(){
+  $('horizonLoginMessage').textContent='Checking secure session…';
+  $('horizonRetryButton').disabled=true;
+  try{
+    const response=await fetch('/api/auth/status',{credentials:'same-origin',cache:'no-store'});
+    const status=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(status.error||'Backend unavailable ('+response.status+')');
+    if(!status.authenticated){showHorizonLogin('Enter your private Control Centre password.');return;}
+    $('loginGate').style.display='none';
+    $('horizonWorkspace').style.display='grid';
+    loadCoreHealth();loadIntegrationStatus();await init();await loadSourceHistory();
+  }catch(error){showHorizonLogin('Horizon backend is not reachable yet: '+error.message);}
+  finally{$('horizonRetryButton').disabled=false;}
+}
+$('horizonLoginForm').addEventListener('submit',async event=>{
+  event.preventDefault();const button=$('horizonLoginButton'),message=$('horizonLoginMessage');
+  button.disabled=true;message.textContent='Verifying credentials…';
+  try{
+    const response=await fetch('/api/auth/login',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('horizonPassword').value})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||'Sign-in failed ('+response.status+')');
+    $('horizonPassword').value='';await verifyHorizonSession();
+  }catch(error){$('horizonPassword').value='';message.textContent=error.message;}
+  finally{button.disabled=false;}
+});
+$('horizonRetryButton').addEventListener('click',verifyHorizonSession);
+$('horizonLogout').addEventListener('click',async()=>{
+  try{await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});}
+  finally{showHorizonLogin('You have signed out.');}
+});
+verifyHorizonSession();
 
+</script>
 </body>
 </html>
