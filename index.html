@@ -378,7 +378,7 @@
     <div class="panel-kicker">02 / HORIZON NATIVE MODEL ENGINE</div>
     <h2>Pretrained Model Runtime</h2>
     <p class="muted">Horizon chat and its existing role agents use model weights loaded by a Horizon-controlled remote GPU worker. No phone GPU is used and no third-party model-provider inference API is called.</p>
-    <div class="runtime-grid"><div><span class="runtime-label">Inference mode</span><strong>Horizon local weights</strong></div><div><span class="runtime-label">Remote GPU worker</span><strong id="localModelWorkerState" class="runtime-warn">Checking…</strong></div><div><span class="runtime-label">Pretrained weights</span><strong id="localModelWeightsState" class="runtime-warn">Checking…</strong></div><div><span class="runtime-label">Active model</span><strong id="localModelName">Not installed</strong></div><div><span class="runtime-label">Training</span><strong>Disabled until evaluation is complete</strong></div><div><span class="runtime-label">Paid compute</span><strong>Disabled unless explicitly approved</strong></div></div>
+    <div class="runtime-grid"><div><span class="runtime-label">Inference mode</span><strong>Horizon local weights</strong></div><div><span class="runtime-label">Remote GPU worker</span><strong id="localModelWorkerState" class="runtime-warn">Checking…</strong></div><div><span class="runtime-label">Pretrained weights</span><strong id="localModelWeightsState" class="runtime-warn">Checking…</strong></div><div><span class="runtime-label">Active model</span><strong id="localModelName">Not installed</strong></div><div><span class="runtime-label">Training</span><strong>Disabled until evaluation is complete</strong></div><div><span class="runtime-label">Paid compute</span><strong>Disabled unless explicitly approved</strong></div><div><span class="runtime-label">Durable storage</span><strong id="durableStateStorage" class="runtime-warn">Checking…</strong></div><div><span class="runtime-label">Last successful backup</span><strong id="durableStateLastSync">Not yet available</strong></div></div><div id="durableStateNote" class="runtime-note">Durability status loads after sign-in.</div>
     <div id="localModelStatus" class="runtime-note">Status loads after sign-in. The control service does not store model weights.</div>
   </div>
   <div class="card" id="workspace">
@@ -1130,8 +1130,36 @@ async function loadLocalModelStatus(){
     $('localModelWeightsState').textContent='Unknown';
   }
 }
+async function loadDurableStateStatus(){
+  try{
+    const response=await api('/api/durable-state/status');
+    const state=response.durable_state||{};
+    $('durableStateStorage').textContent=state.ready===true
+      ? 'Available · Cloudflare D1'
+      : (state.configured===true?'Configured · checking':'Not configured');
+    $('durableStateLastSync').textContent=state.last_sync_at
+      ? new Date(state.last_sync_at).toLocaleString()
+      : 'Initial backup pending';
+    if(state.errors&&state.errors.length){
+      $('durableStateNote').textContent='Last snapshot issue: '+state.errors[0];
+      $('durableStateStorage').classList.add('runtime-warn');
+    }else if(state.ready===true&&state.last_sync_at){
+      $('durableStateNote').textContent='Last successful database snapshot recorded. Model weights, workspace files and environment secrets are excluded.';
+      $('durableStateStorage').classList.remove('runtime-warn');
+    }else if(state.ready===true){
+      $('durableStateNote').textContent='Backup service is configured. Waiting for its first successful database snapshot.';
+    }else{
+      $('durableStateNote').textContent='Durable snapshots are not confirmed. Local SQLite remains ephemeral until the first successful backup.';
+    }
+  }catch(error){
+    $('durableStateStorage').textContent='Status unavailable';
+    $('durableStateLastSync').textContent='Unknown';
+    $('durableStateNote').textContent='Could not read backup status: '+error.message;
+  }
+}
 async function loadCoreHealth(){
   await loadLocalModelStatus();
+  void loadDurableStateStatus();
   try{
     const result = await api('/api/health');
     $('coreStatus').textContent = result.inference_mode === 'local_weights'
