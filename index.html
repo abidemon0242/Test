@@ -392,7 +392,7 @@
       <button id="buildFromChat" class="ghost" disabled>Build from latest message</button>
       <button id="reloadChat" class="ghost">Reload history</button>
     </div>
-    <div class="statusline" id="chatSendStatus">Connect a provider to start a live conversation.</div>
+    <div class="statusline" id="chatSendStatus">Waiting for Horizon local-model status. A real reply requires a reachable Horizon GPU worker and installed pretrained weights.</div>
   </div>
 
   <div class="card" id="agents">
@@ -1124,10 +1124,14 @@ async function loadLocalModelStatus(){
     $('localModelStatus').textContent=state.ready===true
       ? 'Local inference runtime is ready. Chat and role agents use this Horizon-owned model runtime.'
       : (state.reason||'The remote GPU worker or local pretrained weights are not configured yet.');
+    $('chatSendStatus').textContent=state.ready===true
+      ? 'Horizon local model is ready. Send a prompt to test a real response.'
+      : 'Live replies unavailable: '+(state.reason||'connect a Horizon GPU worker and install verified pretrained weights')+'.';
   }catch(error){
     $('localModelStatus').textContent='Could not read model runtime status: '+error.message;
     $('localModelWorkerState').textContent='Status unavailable';
     $('localModelWeightsState').textContent='Unknown';
+    $('chatSendStatus').textContent='Could not verify the Horizon model. Use Test prompt to check inference readiness.';
   }
 }
 async function loadDurableStateStatus(){
