@@ -77,7 +77,7 @@ def main() -> int:
 
     application_js = "\\n".join(parser.scripts)
     required_session_recovery = (
-        "if(response.status === 401)",
+        "if(response.status===401)",
         "Your secure session expired or was reset after a backend restart.",
         "horizonWorkspaceOpened=false;",
     )
