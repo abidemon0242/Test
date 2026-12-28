@@ -100,7 +100,10 @@ def main() -> int:
         "async function runLiveReadinessCheck(){",
         "$('runReadiness').addEventListener('click',runLiveReadinessCheck);",
         "This is not evidence of an incorrect password.",
-        "passwordField.value remains",
+        "Your password remains in the field",
+        "if(error.status===401)",
+        "error.status=response.status;",
+
     )
     missing_online_readiness = [
         marker for marker in required_online_readiness if marker not in application_js
