@@ -16,6 +16,9 @@ REQUIRED_IDS = {
     "sourceAdaptationStatus",
     "sourceAdaptationCode",
     "sourceAdaptationHistory",
+    "runReadiness",
+    "readinessStatus",
+    "readinessResults",
 }
 
 
@@ -74,7 +77,7 @@ def main() -> int:
 
     application_js = "\\n".join(parser.scripts)
     required_session_recovery = (
-        "if(response.status === 401)",
+        "if(response.status===401)",
         "Your secure session expired or was reset after a backend restart.",
         "horizonWorkspaceOpened=false;",
     )
@@ -85,6 +88,30 @@ def main() -> int:
         print(
             "Missing browser session-recovery behavior: "
             + ", ".join(missing_session_recovery),
+            file=sys.stderr,
+        )
+        return 1
+
+    required_online_readiness = (
+        "const HORIZON_TRANSIENT_STATUSES = new Set([502, 503, 504, 520, 522, 524]);",
+        "async function waitForHorizonBackend(",
+        "const retryable=method === 'GET';",
+        "await waitForHorizonBackend({",
+        "async function runLiveReadinessCheck(){",
+        "$('runReadiness').addEventListener('click',runLiveReadinessCheck);",
+        "This is not evidence of an incorrect password.",
+        "Your password remains in the field",
+        "if(error.status===401)",
+        "error.status=response.status;",
+
+    )
+    missing_online_readiness = [
+        marker for marker in required_online_readiness if marker not in application_js
+    ]
+    if missing_online_readiness:
+        print(
+            "Missing online-test readiness behavior: "
+            + ", ".join(missing_online_readiness),
             file=sys.stderr,
         )
         return 1

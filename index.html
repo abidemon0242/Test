@@ -43,6 +43,12 @@
        padding:10px 12px;font-size:13px;margin:0 0 12px}
   .banner.warn{border-color:var(--warning)}
   .statusline{font-size:12px;color:var(--muted);margin-top:8px}
+  .readiness-panel{grid-column:1/-1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin:0 0 12px}
+  .readiness-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .readiness-heading strong{display:block;font-size:15px}
+  .readiness-heading .muted{max-width:720px;margin:5px 0 0}
+  .readiness-results{margin:10px 0 0;padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--background);color:var(--foreground);font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px}
+  @media(max-width:620px){.readiness-panel{padding:11px}.readiness-heading{align-items:stretch}.readiness-heading button{width:100%}}
   .chat-log{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--background);min-height:90px}
   .chat-message{max-width:92%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
   .chat-message.user{align-self:flex-end;background:var(--surface-2)}
@@ -238,6 +244,18 @@
     </div>
   </section>
   <div class="statusline" id="coreStatus">Checking Horizon Core…</div>
+  <section class="readiness-panel" aria-labelledby="readinessTitle">
+    <div class="readiness-heading">
+      <div>
+        <p class="eyebrow">LIVE TESTING · READ-ONLY</p>
+        <strong id="readinessTitle">Horizon service readiness</strong>
+        <p class="muted">Checks backend access, source storage, local model availability and integrations. Does not send model prompts or modify projects.</p>
+      </div>
+      <button id="runReadiness" type="button" class="ghost">Run live readiness check</button>
+    </div>
+    <div id="readinessStatus" class="statusline" role="status" aria-live="polite">Run the check after unlocking Horizon.</div>
+    <pre id="readinessResults" class="readiness-results" aria-live="polite">No checks run yet.</pre>
+  </section>
 
   <div class="banner" id="mockBanner">
     Horizon uses its own pretrained model runtime when the remote GPU worker and weights are configured. Provider inference is disabled in local-weights mode.
@@ -495,20 +513,99 @@ function escapeHTML(value){
   })[ch]);
 }
 
+const HORIZON_TRANSIENT_STATUSES = new Set([502, 503, 504, 520, 522, 524]);
+const HORIZON_API_RETRY_DELAYS = [800, 1600, 3200];
+
+function isTransientBackendStatus(status){
+  return HORIZON_TRANSIENT_STATUSES.has(Number(status));
+}
+function horizonDelay(ms){
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 async function api(path, options={}){
-  const response = await fetch(path, {
-    credentials: 'same-origin',
-    cache: 'no-store',
-    ...options,
-    headers: {'Content-Type':'application/json', ...(options.headers || {})}
-  });
-  const payload = await response.json().catch(() => ({}));
-  if(response.status === 401){
-    showHorizonLogin('Your secure session expired or was reset after a backend restart. Sign in again to continue.');
-    throw new Error('Your Horizon session has expired. Sign in again to continue.');
+  const method=String(options.method || 'GET').toUpperCase();
+  const retryable=method === 'GET';
+  const attempts=retryable ? HORIZON_API_RETRY_DELAYS.length + 1 : 1;
+  let lastError=null;
+  for(let attempt=0;attempt<attempts;attempt++){
+    let response;
+    try{
+      response=await fetch(path, {
+        credentials:'same-origin',
+        cache:'no-store',
+        ...options,
+        headers:{'Content-Type':'application/json', ...(options.headers || {})}
+      });
+    }catch(error){
+      lastError=error;
+      if(!retryable || options.signal?.aborted || attempt>=attempts-1)throw error;
+      await horizonDelay(HORIZON_API_RETRY_DELAYS[attempt]);
+      continue;
+    }
+    const payload=await response.json().catch(()=>({}));
+    if(response.status===401){
+      showHorizonLogin('Your secure session expired or was reset after a backend restart. Sign in again to continue.');
+      const error=new Error('Your Horizon session has expired. Sign in again to continue.');
+      error.status=401;
+      throw error;
+    }
+    if(!response.ok){
+      const error=new Error(payload.error || ('Request failed (HTTP '+response.status+')'));
+      error.status=response.status;
+      if(retryable && isTransientBackendStatus(response.status) && attempt<attempts-1){
+        lastError=error;
+        await horizonDelay(HORIZON_API_RETRY_DELAYS[attempt]);
+        continue;
+      }
+      throw error;
+    }
+    return payload;
   }
-  if(!response.ok) throw new Error(payload.error || `Request failed (${response.status})`);
-  return payload;
+  throw lastError || new Error('Horizon request failed.');
+}
+
+async function waitForHorizonBackend({timeoutMs=110000,onProgress=()=>{}}={}){
+  const started=Date.now();
+  const retryDelays=[1000,1800,3000,4500,6000];
+  let attempts=0;
+  let lastIssue='The backend has not responded yet.';
+  while(Date.now()-started<timeoutMs){
+    attempts++;
+    const controller=new AbortController();
+    const attemptTimeout=setTimeout(()=>controller.abort(),14000);
+    try{
+      const response=await fetch('/api/health',{
+        method:'GET',
+        credentials:'same-origin',
+        cache:'no-store',
+        signal:controller.signal
+      });
+      const payload=await response.json().catch(()=>({}));
+      if(response.ok && payload.ok===true && payload.status==='ready'){
+        onProgress('Horizon backend is responding. Checking your secure session…');
+        return payload;
+      }
+      if(!isTransientBackendStatus(response.status)){
+        const fatal=new Error(payload.error || ('Backend health check returned HTTP '+response.status));
+        fatal.status=response.status;
+        throw fatal;
+      }
+      lastIssue='HTTP '+response.status+' from the backend gateway';
+    }catch(error){
+      if(error.status && !isTransientBackendStatus(error.status))throw error;
+      lastIssue=error.name==='AbortError'
+        ? 'The backend health request timed out'
+        : (error.message || 'Network connection failed');
+    }finally{
+      clearTimeout(attemptTimeout);
+    }
+    const elapsed=Math.floor((Date.now()-started)/1000);
+    onProgress('Waking Horizon backend · attempt '+attempts+' · '+lastIssue+'. Retrying ('+elapsed+'s elapsed)…');
+    const delay=retryDelays[Math.min(attempts-1,retryDelays.length-1)];
+    await horizonDelay(Math.min(delay,Math.max(0,timeoutMs-(Date.now()-started))));
+  }
+  throw new Error('Horizon backend did not become ready within '+Math.round(timeoutMs/1000)+' seconds. Last result: '+lastIssue+'.');
 }
 
 function providerLabel(provider){
@@ -1283,6 +1380,68 @@ async function loadCoreHealth(){
   }catch(error){ $('coreStatus').textContent = 'Core health check failed: ' + error.message; }
 }
 
+async function runLiveReadinessCheck(){
+  const button=$('runReadiness');
+  const status=$('readinessStatus');
+  const output=$('readinessResults');
+  if(!button || button.disabled)return;
+  button.disabled=true;
+  status.textContent='Running read-only service checks…';
+  output.textContent='No model prompt, provider API call, source scan or project write will be performed.';
+  const rows=[];
+  const add=(state,label,detail)=>rows.push(state+'  '+label+': '+detail);
+  try{
+    const health=await api('/api/health');
+    add(health.ok===true && health.status==='ready'?'PASS':'BLOCKED','Backend API',
+      health.service || 'Health endpoint responded, but readiness was not confirmed.');
+  }catch(error){add('FAIL','Backend API',error.message);}
+
+  try{
+    const auth=await api('/api/auth/status');
+    add(auth.authenticated===true?'PASS':'BLOCKED','Secure session',
+      auth.authenticated===true?'Authenticated session is active.':'No authenticated session was reported.');
+  }catch(error){add('FAIL','Secure session',error.message);}
+
+  try{
+    const sources=await api('/api/sources');
+    const count=Array.isArray(sources.sources)?sources.sources.length:0;
+    add('PASS','Source library',count+' repository scan(s) can be listed; this check did not scan a repository.');
+  }catch(error){add('FAIL','Source library',error.message);}
+
+  try{
+    const response=await api('/api/local-model/status');
+    const model=response.local_model||{};
+    add(model.ready===true?'PASS':'BLOCKED','Horizon local model',
+      model.ready===true
+        ? ((model.worker?.model || model.model || 'Pretrained model')+' is ready for inference.')
+        : (model.reason || 'GPU worker or verified pretrained weights are not ready.'));
+  }catch(error){add('FAIL','Horizon local model',error.message);}
+
+  try{
+    const response=await api('/api/durable-state/status');
+    const state=response.durable_state||{};
+    add(state.ready===true?'PASS':'BLOCKED','Durable storage',
+      state.ready===true
+        ? (state.last_sync_at?'Last successful snapshot: '+new Date(state.last_sync_at).toLocaleString():'Backup service is ready; first successful snapshot not yet recorded.')
+        : ((state.errors||[])[0] || 'Durable snapshot service is not confirmed; check storage configuration.'));
+  }catch(error){add('FAIL','Durable storage',error.message);}
+
+  try{
+    const github=await api('/api/github/status');
+    add(github.configured===true?'PASS':'BLOCKED','GitHub integration',
+      github.configured===true
+        ? 'A token is configured. This read-only check does not validate repository write permissions.'
+        : 'GITHUB_TOKEN is not configured on the deployed backend.');
+  }catch(error){add('FAIL','GitHub integration',error.message);}
+
+  output.textContent=rows.join('\n');
+  const passed=rows.filter(row=>row.startsWith('PASS')).length;
+  const blocked=rows.filter(row=>row.startsWith('BLOCKED')).length;
+  const failed=rows.filter(row=>row.startsWith('FAIL')).length;
+  status.textContent='Completed · '+passed+' passed · '+blocked+' blocked by configuration/readiness · '+failed+' failed. Read-only check.';
+  button.disabled=false;
+}
+
 async function init(){
   try{
     const localStatus=await api('/api/local-model/status');
@@ -1428,11 +1587,7 @@ async function verifyHorizonSession(options={}){
   if(!options.background)$('horizonLoginMessage').textContent='Checking the secure session. The free backend may be waking…';
   $('horizonRetryButton').disabled=true;
   try{
-    const response=await fetch('/api/auth/status',{
-      credentials:'same-origin',cache:'no-store',signal:controller.signal
-    });
-    const status=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(status.error||'Backend returned HTTP '+response.status);
+    const status=await api('/api/auth/status',{signal:controller.signal});
     if(status.authenticated){
       openHorizonWorkspace();
     }else if(!horizonLoginInProgress){
@@ -1453,25 +1608,18 @@ async function verifyHorizonSession(options={}){
 }
 async function wakeHorizonBackend(){
   if(horizonLoginInProgress)return;
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),120000);
   const button=$('horizonRetryButton');
   button.disabled=true;
-  $('horizonLoginMessage').textContent='Waking Horizon backend. The dashboard remains available behind this sign-in screen…';
   try{
-    const response=await fetch('/api/health',{
-      credentials:'same-origin',cache:'no-store',signal:controller.signal
+    await waitForHorizonBackend({
+      timeoutMs:110000,
+      onProgress:message=>{ $('horizonLoginMessage').textContent=message; }
     });
-    const status=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(status.error||'Backend returned HTTP '+response.status);
-    $('horizonLoginMessage').textContent='Backend is awake. Checking your existing session…';
+    $('horizonLoginMessage').textContent='Backend is ready. Checking your existing session…';
     await verifyHorizonSession();
   }catch(error){
-    $('horizonLoginMessage').textContent=error.name==='AbortError'
-      ? 'Backend wake-up timed out. Try again; the static Control Centre is still loaded.'
-      : 'Backend connection failed: '+error.message;
+    $('horizonLoginMessage').textContent=error.message+' You can retry without reloading the website.';
   }finally{
-    clearTimeout(timeout);
     button.disabled=false;
   }
 }
@@ -1482,25 +1630,55 @@ $('horizonLoginForm').addEventListener('submit',async event=>{
   if(horizonSessionProbeController)horizonSessionProbeController.abort();
   const button=$('horizonLoginButton');
   const message=$('horizonLoginMessage');
+  const passwordField=$('horizonPassword');
   const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),120000);
+  const timeout=setTimeout(()=>controller.abort(),45000);
   button.disabled=true;
-  message.textContent='Connecting to Horizon and verifying your password. The first connection can take longer while the free backend wakes…';
   try{
+    await waitForHorizonBackend({
+      timeoutMs:110000,
+      onProgress:text=>{ message.textContent=text+' Your password has not been submitted yet.'; }
+    });
+    message.textContent='Backend is ready. Submitting the sign-in request once…';
     const response=await fetch('/api/auth/login',{
       method:'POST',credentials:'same-origin',cache:'no-store',signal:controller.signal,
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({password:$('horizonPassword').value})
+      body:JSON.stringify({password:passwordField.value})
     });
     const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||'Sign-in failed (HTTP '+response.status+')');
-    $('horizonPassword').value='';
+    if(!response.ok){
+      const error=new Error(result.error || ('Sign-in failed (HTTP '+response.status+')'));
+      error.status=response.status;
+      throw error;
+    }
+    passwordField.value='';
     openHorizonWorkspace();
   }catch(error){
-    $('horizonPassword').value='';
-    message.textContent=error.name==='AbortError'
-      ? 'Sign-in timed out while connecting to the backend. Tap Wake / retry backend, then sign in again.'
-      : error.message;
+    if(error.status===401){
+      passwordField.value='';
+      message.textContent='Incorrect Control Centre password. Check it and try again.';
+    }else if(isTransientBackendStatus(error.status) || error.name==='AbortError' || error instanceof TypeError){
+      let sessionConfirmed=false;
+      try{
+        const probeController=new AbortController();
+        const probeTimeout=setTimeout(()=>probeController.abort(),10000);
+        const probe=await fetch('/api/auth/status',{credentials:'same-origin',cache:'no-store',signal:probeController.signal});
+        const session=await probe.json().catch(()=>({}));
+        clearTimeout(probeTimeout);
+        if(probe.ok && session.authenticated===true){
+          sessionConfirmed=true;
+          passwordField.value='';
+          openHorizonWorkspace();
+        }
+      }catch(_probeError){
+        // Keep the typed password when the infrastructure cannot confirm the session.
+      }
+      if(!sessionConfirmed){
+        message.textContent='The backend connection was interrupted before sign-in could be confirmed. This is not evidence of an incorrect password. Your password remains in the field; tap Wake / retry backend, then submit once more.';
+      }
+    }else{
+      message.textContent=error.message || 'Sign-in could not be completed.';
+    }
   }finally{
     clearTimeout(timeout);
     horizonLoginInProgress=false;
@@ -1508,6 +1686,7 @@ $('horizonLoginForm').addEventListener('submit',async event=>{
   }
 });
 $('horizonRetryButton').addEventListener('click',wakeHorizonBackend);
+$('runReadiness').addEventListener('click',runLiveReadinessCheck);
 $('horizonLogout').addEventListener('click',async()=>{
   try{
     await fetch('/api/auth/logout',{
