@@ -587,7 +587,9 @@ async function waitForHorizonBackend({timeoutMs=110000,onProgress=()=>{}}={}){
         return payload;
       }
       if(!isTransientBackendStatus(response.status)){
-        throw new Error(payload.error || ('Backend health check returned HTTP '+response.status));
+        const fatal=new Error(payload.error || ('Backend health check returned HTTP '+response.status));
+        fatal.status=response.status;
+        throw fatal;
       }
       lastIssue='HTTP '+response.status+' from the backend gateway';
     }catch(error){
